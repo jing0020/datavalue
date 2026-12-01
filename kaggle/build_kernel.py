@@ -3,6 +3,14 @@ kernel-metadata.json, ready for `kaggle kernels push -p kaggle/build/<name>`.
 
   python kaggle/build_kernel.py scripts/e0_calibrate.py --user <kaggle-username>
 
+Two modes:
+  default   inline the dv modules into the script (one Python process; Kaggle
+            runs it as a notebook, so the script cannot start copies of itself)
+  --bundle  ship dv/ and the script as real files: the kernel writes them to
+            /kaggle/working/src, installs --pip packages, and runs the script as
+            a normal process, so it can start one worker process per GPU
+            (needed for libraries that assume one process per GPU, e.g. TRL)
+
 The accelerator setting has not been tested from this project yet: confirm the
 GPU with the "device:" line at the top of the kernel log.
 """
@@ -18,11 +26,45 @@ p.add_argument("--args", default="", help="command-line arguments baked into the
 p.add_argument("--name", default="", help="kernel name suffix; defaults to the script name")
 p.add_argument("--embed", default="", help="JSON file whose contents replace the EMBEDDED = None line")
 p.add_argument("--kernel-sources", nargs="*", default=[], help="kernels whose output is mounted under /kaggle/input")
+p.add_argument("--bundle", action="store_true", help="ship files and run the script as a subprocess")
+p.add_argument("--pip", nargs="*", default=[], help="packages to install first (--bundle)")
 a = p.parse_args()
 
 root = Path(__file__).resolve().parents[1]
 src = (root / a.script).read_text()
 name = a.name or Path(a.script).stem.replace("_", "-")
+
+if a.bundle:
+    files = {str(f.relative_to(root)): f.read_text() for f in sorted((root / "dv").glob("*.py"))}
+    files[a.script] = src
+    stub = f'''"""Kaggle kernel built by kaggle/build_kernel.py --bundle from {a.script}."""
+import os, subprocess, sys
+FILES = {files!r}
+ROOT = "/kaggle/working/src"
+for path, text in FILES.items():
+    os.makedirs(os.path.dirname(os.path.join(ROOT, path)), exist_ok=True)
+    with open(os.path.join(ROOT, path), "w") as f:
+        f.write(text)
+PIP = {a.pip!r}
+if PIP:
+    subprocess.call([sys.executable, "-m", "pip", "install", "-q", *PIP])
+proc = subprocess.Popen([sys.executable, "-u", os.path.join(ROOT, {a.script!r}), *{a.args.split()!r}],
+                        cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+for line in proc.stdout:
+    print(line, end="", flush=True)
+sys.exit(proc.wait())
+'''
+    out = root / "kaggle" / "build" / name
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{name}.py").write_text(stub)
+    (out / "kernel-metadata.json").write_text(json.dumps({
+        "id": f"{a.user}/datavalue-{name}", "title": f"datavalue-{name}",
+        "code_file": f"{name}.py", "language": "python", "kernel_type": "script",
+        "is_private": True, "enable_gpu": True, "enable_internet": True,
+        "machine_shape": "NvidiaTeslaT4",
+        "dataset_sources": [], "competition_sources": [], "kernel_sources": a.kernel_sources}, indent=1))
+    print("built", out, "(bundle)")
+    raise SystemExit
 DV_IMPORT = r"^from dv\.(\w+) import .*$"
 inlined, seen = [], set()
 
