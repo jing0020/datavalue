@@ -1,0 +1,13 @@
+__pycache__/
+*.npz
+*.log
+out_*/
+runs/
+kaggle/build/
+# raw or regenerable data; small derived files stay tracked
+data/raw_slice.parquet
+data/example_instance_full.json
+data/exp/
+data/e3a/
+data/example_rendered.txt
+results/kaggle/*-live/

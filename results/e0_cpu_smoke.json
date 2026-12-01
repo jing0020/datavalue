@@ -1,0 +1,41 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+ "device": "cpu",
+ "n_gpus": 0,
+ "weights": "torch.float32",
+ "autocast": null,
+ "timing": [
+  {
+   "budget": 1024,
+   "window_tokens": [
+    1024,
+    1024,
+    1024
+   ],
+   "ok": true,
+   "step_sec": 7.39,
+   "peak_gb": null
+  }
+ ],
+ "noise": {
+  "budget": 1024,
+  "train_windows": 2,
+  "test_windows": 2,
+  "base_loss": 2.071826756000519,
+  "final_losses": [
+   1.9735124707221985,
+   1.9543609023094177
+  ],
+  "gain": 0.1078900694847107,
+  "seed_sd": 0.013542203895035361,
+  "sec_per_run": 18.9
+ },
+ "data": {
+  "trajectories": 4,
+  "median_tokens": 52804,
+  "max_tokens": 63435,
+  "median_prefix": 6974,
+  "loss_token_share": 0.27872977185717707,
+  "encode_sec": 0.7
+ }
+}

@@ -1,0 +1,21 @@
+device: Tesla T4 x 2 weights torch.float32 autocast torch.float16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (47195 > 32768). Running this sequence through the model will result in indexing errors
+{'trajectories': 64, 'median_tokens': 47500, 'max_tokens': 90941, 'median_prefix': 6823, 'loss_token_share': 0.2500616450370083, 'encode_sec': 12.5}
+torch 2.11.0+cu130 transformers 5.20.2
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<04:02,  1.39it/s]Loading weights:  41%|████      | 137/338 [00:00<00:00, 224.62it/s]Loading weights:  63%|██████▎   | 214/338 [00:01<00:00, 239.49it/s]Loading weights:  79%|███████▉  | 268/338 [00:01<00:00, 228.55it/s]Loading weights:  91%|█████████▏| 309/338 [00:01<00:00, 233.92it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 206.72it/s]
+{'budget': 12288, 'window_tokens': [12288, 12288, 12288], 'ok': True, 'step_sec': 13.15, 'peak_gb': 10.08}
+{'budget': 16384, 'window_tokens': [16384, 16384, 16384], 'ok': True, 'step_sec': 21.56, 'peak_gb': 11.44}
+seed 0: 0.8031
+seed 1: 0.8090
+seed 2: 0.8021
+seed 3: 0.8084
+seed 4: 0.8103
+{'budget': 16384, 'train_windows': 64, 'test_windows': 32, 'base_loss': 1.2173164878040552, 'final_losses': [0.8031405135989189, 0.8089900305494666, 0.8021137351170182, 0.8083971720188856, 0.8103444324806333], 'gain': 0.41071931105107073, 'seed_sd': 0.0037100345955527257, 'sec_per_run': 1595.8}
+wrote e0_report.json
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 349618 bytes to __results__.html

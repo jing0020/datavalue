@@ -1,0 +1,25 @@
+device: Tesla T4 x 2
+row group 0: 543 rows
+row group 1: 526 rows
+row group 2: 800 rows
+data: 1869 rows, 0.9 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (48245 > 32768). Running this sequence through the model will result in indexing errors
+test windows 96, decision points 48, warm-up windows 799; 4.7 min
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:55,  2.49it/s]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 632.16it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 526.92it/s]
+RESULT {"kind": "base", "min": 24.7, "loss": 1.1654857418205686, "action_loss": 0.8978593650263887, "loss_tokens": 139093, "action_tokens": 104377, "next_tool": 0.0625, "next_action": 0.020833333333333332, "parse_rate": 0.14583333333333334, "tag_rate": 0.0, "points": 48, "examples": [{"ref": ["execute_bash", "find"], "got": null}, {"ref": ["execute_bash", "grep"], "got": ["str_replace_editor", "view", "/workspace/simpeg__simpeg__0.23/tutorials/07-fdem/plot_fwd_1_em1dfm.py"]}, {"ref": ["execute_bash", "grep"], "got": null}], "eval_sec": 205, "next_action_sec": 985}
+RESULT {"kind": "curve", "min": 41.2, "step": 100, "train_loss": 1.0334, "test_loss": 0.8635, "test_action_loss": 0.6532}
+RESULT {"kind": "curve", "min": 57.8, "step": 200, "train_loss": 0.8048, "test_loss": 0.8071, "test_action_loss": 0.61}
+RESULT {"kind": "curve", "min": 74.4, "step": 300, "train_loss": 0.7805, "test_loss": 0.7798, "test_action_loss": 0.5932}
+RESULT {"kind": "curve", "min": 90.9, "step": 400, "train_loss": 0.7699, "test_loss": 0.7664, "test_action_loss": 0.5858}
+RESULT {"kind": "curve", "min": 107.6, "step": 500, "train_loss": 0.764, "test_loss": 0.7558, "test_action_loss": 0.5776}
+RESULT {"kind": "curve", "min": 124.3, "step": 600, "train_loss": 0.7332, "test_loss": 0.7489, "test_action_loss": 0.5723}
+RESULT {"kind": "curve", "min": 141.2, "step": 700, "train_loss": 0.7007, "test_loss": 0.743, "test_action_loss": 0.5688}
+RESULT {"kind": "warm", "min": 169.7, "loss": 0.6732980234586119, "action_loss": 0.5001058384881902, "loss_tokens": 139093, "action_tokens": 104377, "next_tool": 0.6875, "next_action": 0.3958333333333333, "parse_rate": 0.9583333333333334, "tag_rate": 0.0, "points": 48, "examples": [{"ref": ["execute_bash", "find"], "got": ["str_replace_editor", "view", "/workspace/lifeomic__phc-sdk-py__0.16/phc/easy"]}, {"ref": ["execute_bash", "grep"], "got": ["str_replace_editor", "view", "/workspace/simpeg__simpeg__0.23/tutorials/07-fdem/plot_fwd_1_em1dfm.py"]}, {"ref": ["execute_bash", "grep"], "got": ["execute_bash", "grep"]}], "train_windows": 799, "train_sec": 7943, "sec_per_window": 9.94, "peak_gb": 5.35}
+done 169.7 min
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 525004 bytes to __results__.html

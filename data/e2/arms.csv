@@ -1,0 +1,12 @@
+comparison,arm,traj/draw,tasks,repos,tokens_med,windows/draw,turns,tool_err,resolved,same_task_overlap
+a_outcome,resolved,32,96,84,53213,355,64.5,0.086,1.0,0
+a_outcome,near_miss,32,96,84,55559,351,63.3,0.083,0.0,0
+a_outcome,turn_limit,32,96,68,76313,507,99.9,0.104,0.0,0
+b_rollouts,4x8_tasks,32,24,24,44476,272,55.0,0.085,1.0,72
+b_rollouts,1x32_tasks,32,96,88,44477,275,52.7,0.083,1.0,0
+c_task_mix,always_solved,32,96,85,45468,296,56.7,0.082,1.0,0
+c_task_mix,mixed_outcome,32,96,85,45458,294,60.2,0.081,1.0,0
+d_tool_errors,low_err,32,96,87,47408,294,52.8,0.039,1.0,0
+d_tool_errors,high_err,32,96,84,47410,293,57.9,0.131,1.0,0
+e_repos,4_repos,32,96,12,47057,310,60.1,0.079,1.0,0
+e_repos,32_repos,32,96,96,47060,308,54.9,0.084,1.0,0
