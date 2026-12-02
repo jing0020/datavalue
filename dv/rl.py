@@ -23,9 +23,11 @@ from dv.codeenv import extract_code, prompt_messages, run_many
 
 # ---- model loading -----------------------------------------------------------------------------
 
-def load_model(model_name: str, device: str = "cuda"):
+def load_model(model_name: str, device: str = "cuda", adapter: str | None = None):
     """Base model in half precision (fp16 on pre-Ampere, bf16 otherwise; fp32 on
-    CPU) and its tokenizer. LoRA adapters added by TRL stay fp32."""
+    CPU) and its tokenizer. LoRA adapters added by TRL stay fp32. With
+    `adapter`, a saved LoRA adapter (e.g. a warm-up checkpoint) is merged into the
+    weights, so later training adds a fresh adapter on top of that policy."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
     cuda = device.startswith("cuda") and torch.cuda.is_available()
     bf16 = cuda and torch.cuda.get_device_capability()[0] >= 8
@@ -36,6 +38,9 @@ def load_model(model_name: str, device: str = "cuda"):
         sdpa_attention.use_gqa_in_sdpa = lambda *args, **kwargs: False
     model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype, attn_implementation="sdpa")
     model.to(device if cuda else "cpu")
+    if adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, adapter).merge_and_unload()
     tok = AutoTokenizer.from_pretrained(model_name)
     tok.padding_side = "left"
     if tok.pad_token is None:

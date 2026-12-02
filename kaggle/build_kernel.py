@@ -28,6 +28,7 @@ p.add_argument("--embed", default="", help="JSON file whose contents replace the
 p.add_argument("--kernel-sources", nargs="*", default=[], help="kernels whose output is mounted under /kaggle/input")
 p.add_argument("--bundle", action="store_true", help="ship files and run the script as a subprocess")
 p.add_argument("--pip", nargs="*", default=[], help="packages to install first (--bundle)")
+p.add_argument("--files", nargs="*", default=[], help="extra repository files to ship (--bundle)")
 a = p.parse_args()
 
 root = Path(__file__).resolve().parents[1]
@@ -37,6 +38,8 @@ name = a.name or Path(a.script).stem.replace("_", "-")
 if a.bundle:
     files = {str(f.relative_to(root)): f.read_text() for f in sorted((root / "dv").glob("*.py"))}
     files[a.script] = src
+    for extra in a.files:
+        files[extra] = (root / extra).read_text()
     stub = f'''"""Kaggle kernel built by kaggle/build_kernel.py --bundle from {a.script}."""
 import os, subprocess, sys
 FILES = {files!r}

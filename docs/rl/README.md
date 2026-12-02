@@ -13,4 +13,4 @@ quality) predict which tasks make the model learn more?
 Code: `dv/codeenv.py` (tasks, sandboxed test runner), `dv/rl.py` (GRPO via TRL,
 evaluation), `scripts/rl/` (one script per experiment). Logs: `results/rl/`.
 
-Status (2 Dec 2026): R0 done; R1 being built.
+Status (2 Dec 2026): R0 done; R1 (warm-up + validation) running on Kaggle.
