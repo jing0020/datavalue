@@ -4,7 +4,9 @@ How much would a batch of agent trajectories (SWE-bench / Terminal-Bench style)
 improve a coding-agent model, and can that be estimated without training on it?
 This repository holds the experiments for the **SFT stage**: ground truth from
 controlled fine-tunes, and estimators (free signals, the student's own loss,
-gradient similarity, pass-rate learnability) tested against it.
+gradient similarity, pass-rate learnability) tested against it. The **RL
+stage** (is pass-rate learnability enough to value RL tasks?) is under way in
+`docs/rl/`.
 
 **Start with [`docs/sft_results.md`](docs/sft_results.md)**, which covers
 scope, methodology, results, and guidance.
@@ -14,6 +16,7 @@ scope, methodology, results, and guidance.
 | File | Contents |
 |---|---|
 | `docs/sft_results.md` | Write-up of the SFT results so far (E0–E3b) |
+| `docs/rl/` | RL stage: plan, R0 results, next steps (see `docs/rl/README.md`) |
 | `docs/sft_reference.md` | Detailed record: how agents are trained on trajectories, data statistics, experiment designs, every result and caveat (§5.6–5.10) |
 | `docs/literature_review.md` | Survey of data-valuation methods for SFT and RL |
 | `docs/plan.md` | Project plan and risks |
