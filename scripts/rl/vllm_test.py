@@ -44,6 +44,9 @@ def result(kind, **kw):
 
 
 if a.worker:
+    # vLLM would otherwise start its engine in a new process that re-runs this
+    # script; keep the engine in this process instead.
+    os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
     spec = json.loads(Path(a.worker).read_text())
     T0 = spec["t0"]
     signal.alarm(a.worker_minutes * 60)          # hard stop for this worker
@@ -105,6 +108,8 @@ def vllm_version():
     return r.stdout.strip() if r.returncode == 0 else None, r.stderr[-800:]
 
 
+# Kaggle ships torchao 0.10, which current PEFT/vLLM reject on import.
+subprocess.call([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"])
 ver, err = vllm_version()
 if ver is None:
     print("vLLM not importable after the TRL install; trying a direct install", flush=True)

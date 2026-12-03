@@ -1,0 +1,311 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+ydata-profiling 4.18.4 requires numba<0.63,>=0.60, but you have numba 0.65.0 which is incompatible.
+litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.5.0 which is incompatible.
+numba-cuda 0.28.2 requires cuda-core<1.0.0,>=0.5.1, but you have cuda-core 1.3.1 which is incompatible.
+cuml-cu13 26.6.0 requires numba<0.65.0,>=0.60.0, but you have numba 0.65.0 which is incompatible.
+cudf-cu13 26.6.0 requires numba<0.65.0,>=0.60.0, but you have numba 0.65.0 which is incompatible.
+cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 26.0.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-sdk<=1.42.1,>=1.39, but you have opentelemetry-sdk 1.45.3 which is incompatible.
+RESULT {"kind":"install","min":0.1,"vllm":"0.34.0 2.14.0+cu130 Tesla T4","error":null}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+RESULT {"kind":"setup","min":0.2,"gpus":2,"warm_adapter":"/kaggle/input/notebooks/<kaggle-user>/datavalue-r1-warmup/warm_s0"}
+[gpu0] W1203 04:23:52.698000 72 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[gpu0] W1203 04:23:52.699000 72 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[gpu0] W1203 04:23:52.700000 72 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[gpu1] Traceback (most recent call last):
+[gpu1]   File "/kaggle/working/src/scripts/rl/vllm_test.py", line 60, in <module>
+[gpu1]     model, tok = load_model(a.model, "cuda", adapter=job["adapter"])
+[gpu1]                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu1]   File "/kaggle/working/src/dv/rl.py", line 43, in load_model
+[gpu1]     model = PeftModel.from_pretrained(model, adapter).merge_and_unload()
+[gpu1]             ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 593, in from_pretrained
+[gpu1]     model = MODEL_TYPE_TO_PEFT_MODEL_MAPPING[config.task_type](
+[gpu1]         model,
+[gpu1]     ...<3 lines>...
+[gpu1]         low_cpu_mem_usage=low_cpu_mem_usage,
+[gpu1]     )
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 2082, in __init__
+[gpu1]     super().__init__(model, peft_config, adapter_name, **kwargs)
+[gpu1]     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 177, in __init__
+[gpu1]     self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)
+[gpu1]                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 344, in __init__
+[gpu1]     self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)
+[gpu1]     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 978, in inject_adapter
+[gpu1]     self._create_and_replace(
+[gpu1]     ~~~~~~~~~~~~~~~~~~~~~~~~^
+[gpu1]         peft_config, adapter_name, target, target_name, parent, current_key=key
+[gpu1]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu1]     )
+[gpu1]     ^
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 389, in _create_and_replace
+[gpu1]     new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 552, in _create_new_module
+[gpu1]     new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py", line 160, in dispatch_torchao
+[gpu1]     if not is_torchao_available():
+[gpu1]            ~~~~~~~~~~~~~~~~~~~~^^
+[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/import_utils.py", line 162, in is_torchao_available
+[gpu1]     raise ImportError(
+[gpu1]     ...<2 lines>...
+[gpu1]     )
+[gpu1] ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported
+RESULT {"kind":"failed","min":0.7,"job":"eval","name":"warm","error":"ImportError('Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported')"}
+[gpu0] (MainProcess pid=72) INFO 12-03 04:24:09 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': 'Qwen/Qwen2.5-Coder-0.5B-Instruct'}
+[gpu0] (MainProcess pid=72) INFO 12-03 04:24:25 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+[gpu0] (MainProcess pid=72) WARNING 12-03 04:24:25 [model.py:2560] Casting torch.bfloat16 to torch.float16.
+[gpu0] (MainProcess pid=72) INFO 12-03 04:24:25 [model.py:2214] Using max model len 2048
+[gpu0] (MainProcess pid=72) INFO 12-03 04:24:25 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+[gpu0] (MainProcess pid=72) INFO 12-03 04:24:25 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[gpu0] (MainProcess pid=72) WARNING 12-03 04:24:29 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+[gpu0] (MainProcess pid=72) INFO 12-03 04:24:29 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+[gpu0] W1203 04:24:39.049000 178 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[gpu0] W1203 04:24:39.050000 178 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[gpu0] W1203 04:24:39.050000 178 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': 'Qwen/Qwen2.5-Coder-0.5B-Instruct'}
+[gpu0] (EngineCore pid=178) WARNING 12-03 04:24:46 [interface.py:1500] Unknown vLLM environment variable detected: VLLM_OMP_NUM_THREADS_SET_BY_VLLM
+[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+[gpu0] (EngineCore pid=178) WARNING 12-03 04:24:46 [model.py:2560] Casting torch.bfloat16 to torch.float16.
+[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [model.py:2214] Using max model len 2048
+[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[gpu0] (EngineCore pid=178) INFO 12-03 04:24:50 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+[gpu0] Traceback (most recent call last):
+[gpu0]   File "/kaggle/working/src/scripts/rl/vllm_test.py", line 69, in <module>
+[gpu0]     llm = make_llm(model_dir)
+[gpu0]   File "/kaggle/working/src/dv/rlfast.py", line 22, in make_llm
+[gpu0]     return LLM(model=model_dir, dtype=dtype, gpu_memory_utilization=gpu_memory_utilization,
+[gpu0]                max_model_len=max_model_len, seed=seed, generation_config="vllm", enable_prefix_caching=True)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/llm.py", line 352, in __init__
+[gpu0]     self.llm_engine = LLMEngine.from_engine_args(
+[gpu0]                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[gpu0]         engine_args=engine_args, usage_context=UsageContext.LLM_CLASS
+[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
+[gpu0]     return cls(
+[gpu0]         vllm_config=vllm_config,
+[gpu0]     ...<4 lines>...
+[gpu0]         multiprocess_mode=enable_multiprocessing,
+[gpu0]     )
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 116, in __init__
+[gpu0]     self.engine_core = EngineCoreClient.make_client(
+[gpu0]                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[gpu0]         multiprocess_mode=multiprocess_mode,
+[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]     ...<4 lines>...
+[gpu0]         renderer=renderer,
+[gpu0]         ^^^^^^^^^^^^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 142, in make_client
+[gpu0]     return SyncMPClient(
+[gpu0]         vllm_config,
+[gpu0]     ...<2 lines>...
+[gpu0]         renderer=renderer,
+[gpu0]     )
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+[gpu0]     return func(*args, **kwargs)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 996, in __init__
+[gpu0]     super().__init__(
+[gpu0]     ~~~~~~~~~~~~~~~~^
+[gpu0]         asyncio_mode=False,
+[gpu0]         ^^^^^^^^^^^^^^^^^^^
+[gpu0]     ...<3 lines>...
+[gpu0]         renderer=renderer,
+[gpu0]         ^^^^^^^^^^^^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 729, in __init__
+[gpu0]     with launch_core_engines(
+[gpu0]          ~~~~~~~~~~~~~~~~~~~^
+[gpu0]         vllm_config, executor_class, log_stats, addresses
+[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]     ) as engine_launch:
+[gpu0]     ^
+[gpu0]   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+[gpu0]     return next(self.gen)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1367, in launch_core_engines
+[gpu0]     local_engine_manager = CoreEngineProcManager(
+[gpu0]         vllm_config=vllm_config,
+[gpu0]     ...<8 lines>...
+[gpu0]         tensor_queue=tensor_queue,
+[gpu0]     )
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 335, in __init__
+[gpu0]     proc.start()
+[gpu0]     ~~~~~~~~~~^^
+[gpu0]   File "/usr/lib/python3.13/multiprocessing/process.py", line 121, in start
+[gpu0]     self._popen = self._Popen(self)
+[gpu0]                   ~~~~~~~~~~~^^^^^^
+[gpu0]   File "/usr/lib/python3.13/multiprocessing/context.py", line 295, in _Popen
+[gpu0]     return Popen(process_obj)
+[gpu0]   File "/usr/lib/python3.13/multiprocessing/popen_spawn_posix.py", line 32, in __init__
+[gpu0]     super().__init__(process_obj)
+[gpu0]     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[gpu0]   File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20, in __init__
+[gpu0]     self._launch(process_obj)
+[gpu0]     ~~~~~~~~~~~~^^^^^^^^^^^^^
+[gpu0]   File "/usr/lib/python3.13/multiprocessing/popen_spawn_posix.py", line 42, in _launch
+[gpu0]     prep_data = spawn.get_preparation_data(process_obj._name)
+[gpu0]   File "/usr/lib/python3.13/multiprocessing/spawn.py", line 164, in get_preparation_data
+[gpu0]     _check_not_importing_main()
+[gpu0]     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[gpu0]   File "/usr/lib/python3.13/multiprocessing/spawn.py", line 140, in _check_not_importing_main
+[gpu0]     raise RuntimeError('''
+[gpu0]     ...<16 lines>...
+[gpu0]     ''')
+[gpu0] RuntimeError: 
+[gpu0]         An attempt has been made to start a new process before the
+[gpu0]         current process has finished its bootstrapping phase.
+[gpu0]         This probably means that you are not using fork to start your
+[gpu0]         child processes and you have forgotten to use the proper idiom
+[gpu0]         in the main module:
+[gpu0]             if __name__ == '__main__':
+[gpu0]                 freeze_support()
+[gpu0]                 ...
+[gpu0]         The "freeze_support()" line can be omitted if the program
+[gpu0]         is not going to be frozen to produce an executable.
+[gpu0]         To fix this issue, refer to the "Safe importing of main module"
+[gpu0]         section in https://docs.python.org/3/library/multiprocessing.html
+RESULT {"kind":"failed","min":1.5,"job":"eval","name":"base","error":"RuntimeError('\\n        An attempt has been made to start a new process before the\\n        current process has finished its bootstrapping phase.\\n\\n        This probably means that you are not using fork to start your\\n        child processes and you have forgotten to use the proper idiom\\n        in the main module:\\n\\n            if __name__ == \\'__main__\\':\\n                freeze_support()\\n                ...\\n\\n        The \"freeze_support()\" line can be omitted if the program\\n        is "}
+[gpu0] (MainProcess pid=72) INFO 12-03 04:24:53 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+[gpu0] Traceback (most recent call last):
+[gpu0]   File "/kaggle/working/src/scripts/rl/vllm_test.py", line 69, in <module>
+[gpu0]     llm = make_llm(model_dir)
+[gpu0]   File "/kaggle/working/src/dv/rlfast.py", line 22, in make_llm
+[gpu0]     return LLM(model=model_dir, dtype=dtype, gpu_memory_utilization=gpu_memory_utilization,
+[gpu0]                max_model_len=max_model_len, seed=seed, generation_config="vllm", enable_prefix_caching=True)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/llm.py", line 352, in __init__
+[gpu0]     self.llm_engine = LLMEngine.from_engine_args(
+[gpu0]                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[gpu0]         engine_args=engine_args, usage_context=UsageContext.LLM_CLASS
+[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
+[gpu0]     return cls(
+[gpu0]         vllm_config=vllm_config,
+[gpu0]     ...<4 lines>...
+[gpu0]         multiprocess_mode=enable_multiprocessing,
+[gpu0]     )
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 116, in __init__
+[gpu0]     self.engine_core = EngineCoreClient.make_client(
+[gpu0]                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[gpu0]         multiprocess_mode=multiprocess_mode,
+[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]     ...<4 lines>...
+[gpu0]         renderer=renderer,
+[gpu0]         ^^^^^^^^^^^^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 142, in make_client
+[gpu0]     return SyncMPClient(
+[gpu0]         vllm_config,
+[gpu0]     ...<2 lines>...
+[gpu0]         renderer=renderer,
+[gpu0]     )
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+[gpu0]     return func(*args, **kwargs)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 996, in __init__
+[gpu0]     super().__init__(
+[gpu0]     ~~~~~~~~~~~~~~~~^
+[gpu0]         asyncio_mode=False,
+[gpu0]         ^^^^^^^^^^^^^^^^^^^
+[gpu0]     ...<3 lines>...
+[gpu0]         renderer=renderer,
+[gpu0]         ^^^^^^^^^^^^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 729, in __init__
+[gpu0]     with launch_core_engines(
+[gpu0]          ~~~~~~~~~~~~~~~~~~~^
+[gpu0]         vllm_config, executor_class, log_stats, addresses
+[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]     ) as engine_launch:
+[gpu0]     ^
+[gpu0]   File "/usr/lib/python3.13/contextlib.py", line 148, in __exit__
+[gpu0]     next(self.gen)
+[gpu0]     ~~~~^^^^^^^^^^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1393, in launch_core_engines
+[gpu0]     wait_for_engine_startup(
+[gpu0]     ~~~~~~~~~~~~~~~~~~~~~~~^
+[gpu0]         handshake_socket,
+[gpu0]         ^^^^^^^^^^^^^^^^^
+[gpu0]     ...<4 lines>...
+[gpu0]         launch,
+[gpu0]         ^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1477, in wait_for_engine_startup
+[gpu0]     raise RuntimeError(
+[gpu0]     ...<8 lines>...
+[gpu0]     )
+[gpu0] RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+RESULT {"kind":"failed","min":1.6,"job":"eval","name":"base","error":"RuntimeError('Engine core initialization failed. See root cause above. Failed core proc(s): {}')"}
+[gpu0] W1203 04:25:10.238000 202 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[gpu0] W1203 04:25:10.239000 202 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[gpu0] W1203 04:25:10.239000 202 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[gpu0] Traceback (most recent call last):
+[gpu0]   File "/kaggle/working/src/scripts/rl/vllm_test.py", line 85, in <module>
+[gpu0]     pm, log, sec = train_grpo(model, tok, ts, epochs=1, lr=2e-5, seed=0, out_dir=str(out / "trl_vllm"),
+[gpu0]                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]                               k=8, max_new=a.max_new, use_vllm=True, vllm_memory=0.35)
+[gpu0]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]   File "/kaggle/working/src/dv/rl.py", line 173, in train_grpo
+[gpu0]     trainer = GRPOTrainer(model=model, reward_funcs=[reward_fn(workers)], args=cfg, train_dataset=ds,
+[gpu0]                           processing_class=tok, peft_config=lora, callbacks=callbacks)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/trl/trainer/grpo_trainer.py", line 523, in __init__
+[gpu0]     model = get_peft_model(model, peft_config, **get_peft_model_kwargs)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py", line 198, in get_peft_model
+[gpu0]     return MODEL_TYPE_TO_PEFT_MODEL_MAPPING[peft_config.task_type](
+[gpu0]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[gpu0]         model,
+[gpu0]         ^^^^^^
+[gpu0]     ...<3 lines>...
+[gpu0]         low_cpu_mem_usage=low_cpu_mem_usage,
+[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 2082, in __init__
+[gpu0]     super().__init__(model, peft_config, adapter_name, **kwargs)
+[gpu0]     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 177, in __init__
+[gpu0]     self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)
+[gpu0]                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 344, in __init__
+[gpu0]     self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)
+[gpu0]     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 978, in inject_adapter
+[gpu0]     self._create_and_replace(
+[gpu0]     ~~~~~~~~~~~~~~~~~~~~~~~~^
+[gpu0]         peft_config, adapter_name, target, target_name, parent, current_key=key
+[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gpu0]     )
+[gpu0]     ^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 389, in _create_and_replace
+[gpu0]     new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 552, in _create_new_module
+[gpu0]     new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py", line 160, in dispatch_torchao
+[gpu0]     if not is_torchao_available():
+[gpu0]            ~~~~~~~~~~~~~~~~~~~~^^
+[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/import_utils.py", line 162, in is_torchao_available
+[gpu0]     raise ImportError(
+[gpu0]     ...<2 lines>...
+[gpu0]     )
+[gpu0] ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported
+RESULT {"kind":"failed","min":1.9,"job":"trl","name":null,"error":"ImportError('Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported')"}
+done, 0.03 h
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 441220 bytes to __results__.html
