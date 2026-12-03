@@ -9,303 +9,207 @@ cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 26.0.1 which
 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
 google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
 google-adk 2.7.1 requires opentelemetry-sdk<=1.42.1,>=1.39, but you have opentelemetry-sdk 1.45.3 which is incompatible.
-RESULT {"kind":"install","min":0.1,"vllm":"0.34.0 2.14.0+cu130 Tesla T4","error":null}
+RESULT {"kind":"install","min":0.2,"vllm":"0.34.0 2.14.0+cu130 Tesla T4","error":null}
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-RESULT {"kind":"setup","min":0.2,"gpus":2,"warm_adapter":"/kaggle/input/notebooks/<kaggle-user>/datavalue-r1-warmup/warm_s0"}
-[gpu0] W1203 04:23:52.698000 72 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
-[gpu0] W1203 04:23:52.699000 72 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
-[gpu0] W1203 04:23:52.700000 72 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
-[gpu1] Traceback (most recent call last):
-[gpu1]   File "/kaggle/working/src/scripts/rl/vllm_test.py", line 60, in <module>
-[gpu1]     model, tok = load_model(a.model, "cuda", adapter=job["adapter"])
-[gpu1]                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu1]   File "/kaggle/working/src/dv/rl.py", line 43, in load_model
-[gpu1]     model = PeftModel.from_pretrained(model, adapter).merge_and_unload()
-[gpu1]             ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 593, in from_pretrained
-[gpu1]     model = MODEL_TYPE_TO_PEFT_MODEL_MAPPING[config.task_type](
-[gpu1]         model,
-[gpu1]     ...<3 lines>...
-[gpu1]         low_cpu_mem_usage=low_cpu_mem_usage,
-[gpu1]     )
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 2082, in __init__
-[gpu1]     super().__init__(model, peft_config, adapter_name, **kwargs)
-[gpu1]     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 177, in __init__
-[gpu1]     self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)
-[gpu1]                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 344, in __init__
-[gpu1]     self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)
-[gpu1]     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 978, in inject_adapter
-[gpu1]     self._create_and_replace(
-[gpu1]     ~~~~~~~~~~~~~~~~~~~~~~~~^
-[gpu1]         peft_config, adapter_name, target, target_name, parent, current_key=key
-[gpu1]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu1]     )
-[gpu1]     ^
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 389, in _create_and_replace
-[gpu1]     new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 552, in _create_new_module
-[gpu1]     new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py", line 160, in dispatch_torchao
-[gpu1]     if not is_torchao_available():
-[gpu1]            ~~~~~~~~~~~~~~~~~~~~^^
-[gpu1]   File "/usr/local/lib/python3.13/dist-packages/peft/import_utils.py", line 162, in is_torchao_available
-[gpu1]     raise ImportError(
-[gpu1]     ...<2 lines>...
-[gpu1]     )
-[gpu1] ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported
-RESULT {"kind":"failed","min":0.7,"job":"eval","name":"warm","error":"ImportError('Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported')"}
-[gpu0] (MainProcess pid=72) INFO 12-03 04:24:09 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': 'Qwen/Qwen2.5-Coder-0.5B-Instruct'}
-[gpu0] (MainProcess pid=72) INFO 12-03 04:24:25 [model.py:761] Resolved architecture: Qwen2ForCausalLM
-[gpu0] (MainProcess pid=72) WARNING 12-03 04:24:25 [model.py:2560] Casting torch.bfloat16 to torch.float16.
-[gpu0] (MainProcess pid=72) INFO 12-03 04:24:25 [model.py:2214] Using max model len 2048
-[gpu0] (MainProcess pid=72) INFO 12-03 04:24:25 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
-[gpu0] (MainProcess pid=72) INFO 12-03 04:24:25 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
-[gpu0] (MainProcess pid=72) WARNING 12-03 04:24:29 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
-[gpu0] (MainProcess pid=72) INFO 12-03 04:24:29 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
-[gpu0] W1203 04:24:39.049000 178 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
-[gpu0] W1203 04:24:39.050000 178 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
-[gpu0] W1203 04:24:39.050000 178 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
-[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': 'Qwen/Qwen2.5-Coder-0.5B-Instruct'}
-[gpu0] (EngineCore pid=178) WARNING 12-03 04:24:46 [interface.py:1500] Unknown vLLM environment variable detected: VLLM_OMP_NUM_THREADS_SET_BY_VLLM
-[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [model.py:761] Resolved architecture: Qwen2ForCausalLM
-[gpu0] (EngineCore pid=178) WARNING 12-03 04:24:46 [model.py:2560] Casting torch.bfloat16 to torch.float16.
-[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [model.py:2214] Using max model len 2048
-[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
-[gpu0] (EngineCore pid=178) INFO 12-03 04:24:46 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
-[gpu0] (EngineCore pid=178) INFO 12-03 04:24:50 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
-[gpu0] Traceback (most recent call last):
-[gpu0]   File "/kaggle/working/src/scripts/rl/vllm_test.py", line 69, in <module>
-[gpu0]     llm = make_llm(model_dir)
-[gpu0]   File "/kaggle/working/src/dv/rlfast.py", line 22, in make_llm
-[gpu0]     return LLM(model=model_dir, dtype=dtype, gpu_memory_utilization=gpu_memory_utilization,
-[gpu0]                max_model_len=max_model_len, seed=seed, generation_config="vllm", enable_prefix_caching=True)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/llm.py", line 352, in __init__
-[gpu0]     self.llm_engine = LLMEngine.from_engine_args(
-[gpu0]                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
-[gpu0]         engine_args=engine_args, usage_context=UsageContext.LLM_CLASS
-[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
-[gpu0]     return cls(
-[gpu0]         vllm_config=vllm_config,
-[gpu0]     ...<4 lines>...
-[gpu0]         multiprocess_mode=enable_multiprocessing,
-[gpu0]     )
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 116, in __init__
-[gpu0]     self.engine_core = EngineCoreClient.make_client(
-[gpu0]                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-[gpu0]         multiprocess_mode=multiprocess_mode,
-[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]     ...<4 lines>...
-[gpu0]         renderer=renderer,
-[gpu0]         ^^^^^^^^^^^^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 142, in make_client
-[gpu0]     return SyncMPClient(
-[gpu0]         vllm_config,
-[gpu0]     ...<2 lines>...
-[gpu0]         renderer=renderer,
-[gpu0]     )
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
-[gpu0]     return func(*args, **kwargs)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 996, in __init__
-[gpu0]     super().__init__(
-[gpu0]     ~~~~~~~~~~~~~~~~^
-[gpu0]         asyncio_mode=False,
-[gpu0]         ^^^^^^^^^^^^^^^^^^^
-[gpu0]     ...<3 lines>...
-[gpu0]         renderer=renderer,
-[gpu0]         ^^^^^^^^^^^^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 729, in __init__
-[gpu0]     with launch_core_engines(
-[gpu0]          ~~~~~~~~~~~~~~~~~~~^
-[gpu0]         vllm_config, executor_class, log_stats, addresses
-[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]     ) as engine_launch:
-[gpu0]     ^
-[gpu0]   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
-[gpu0]     return next(self.gen)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1367, in launch_core_engines
-[gpu0]     local_engine_manager = CoreEngineProcManager(
-[gpu0]         vllm_config=vllm_config,
-[gpu0]     ...<8 lines>...
-[gpu0]         tensor_queue=tensor_queue,
-[gpu0]     )
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 335, in __init__
-[gpu0]     proc.start()
-[gpu0]     ~~~~~~~~~~^^
-[gpu0]   File "/usr/lib/python3.13/multiprocessing/process.py", line 121, in start
-[gpu0]     self._popen = self._Popen(self)
-[gpu0]                   ~~~~~~~~~~~^^^^^^
-[gpu0]   File "/usr/lib/python3.13/multiprocessing/context.py", line 295, in _Popen
-[gpu0]     return Popen(process_obj)
-[gpu0]   File "/usr/lib/python3.13/multiprocessing/popen_spawn_posix.py", line 32, in __init__
-[gpu0]     super().__init__(process_obj)
-[gpu0]     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-[gpu0]   File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20, in __init__
-[gpu0]     self._launch(process_obj)
-[gpu0]     ~~~~~~~~~~~~^^^^^^^^^^^^^
-[gpu0]   File "/usr/lib/python3.13/multiprocessing/popen_spawn_posix.py", line 42, in _launch
-[gpu0]     prep_data = spawn.get_preparation_data(process_obj._name)
-[gpu0]   File "/usr/lib/python3.13/multiprocessing/spawn.py", line 164, in get_preparation_data
-[gpu0]     _check_not_importing_main()
-[gpu0]     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
-[gpu0]   File "/usr/lib/python3.13/multiprocessing/spawn.py", line 140, in _check_not_importing_main
-[gpu0]     raise RuntimeError('''
-[gpu0]     ...<16 lines>...
-[gpu0]     ''')
-[gpu0] RuntimeError: 
-[gpu0]         An attempt has been made to start a new process before the
-[gpu0]         current process has finished its bootstrapping phase.
-[gpu0]         This probably means that you are not using fork to start your
-[gpu0]         child processes and you have forgotten to use the proper idiom
-[gpu0]         in the main module:
-[gpu0]             if __name__ == '__main__':
-[gpu0]                 freeze_support()
-[gpu0]                 ...
-[gpu0]         The "freeze_support()" line can be omitted if the program
-[gpu0]         is not going to be frozen to produce an executable.
-[gpu0]         To fix this issue, refer to the "Safe importing of main module"
-[gpu0]         section in https://docs.python.org/3/library/multiprocessing.html
-RESULT {"kind":"failed","min":1.5,"job":"eval","name":"base","error":"RuntimeError('\\n        An attempt has been made to start a new process before the\\n        current process has finished its bootstrapping phase.\\n\\n        This probably means that you are not using fork to start your\\n        child processes and you have forgotten to use the proper idiom\\n        in the main module:\\n\\n            if __name__ == \\'__main__\\':\\n                freeze_support()\\n                ...\\n\\n        The \"freeze_support()\" line can be omitted if the program\\n        is "}
-[gpu0] (MainProcess pid=72) INFO 12-03 04:24:53 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
-[gpu0] Traceback (most recent call last):
-[gpu0]   File "/kaggle/working/src/scripts/rl/vllm_test.py", line 69, in <module>
-[gpu0]     llm = make_llm(model_dir)
-[gpu0]   File "/kaggle/working/src/dv/rlfast.py", line 22, in make_llm
-[gpu0]     return LLM(model=model_dir, dtype=dtype, gpu_memory_utilization=gpu_memory_utilization,
-[gpu0]                max_model_len=max_model_len, seed=seed, generation_config="vllm", enable_prefix_caching=True)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/llm.py", line 352, in __init__
-[gpu0]     self.llm_engine = LLMEngine.from_engine_args(
-[gpu0]                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
-[gpu0]         engine_args=engine_args, usage_context=UsageContext.LLM_CLASS
-[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
-[gpu0]     return cls(
-[gpu0]         vllm_config=vllm_config,
-[gpu0]     ...<4 lines>...
-[gpu0]         multiprocess_mode=enable_multiprocessing,
-[gpu0]     )
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 116, in __init__
-[gpu0]     self.engine_core = EngineCoreClient.make_client(
-[gpu0]                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-[gpu0]         multiprocess_mode=multiprocess_mode,
-[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]     ...<4 lines>...
-[gpu0]         renderer=renderer,
-[gpu0]         ^^^^^^^^^^^^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 142, in make_client
-[gpu0]     return SyncMPClient(
-[gpu0]         vllm_config,
-[gpu0]     ...<2 lines>...
-[gpu0]         renderer=renderer,
-[gpu0]     )
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
-[gpu0]     return func(*args, **kwargs)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 996, in __init__
-[gpu0]     super().__init__(
-[gpu0]     ~~~~~~~~~~~~~~~~^
-[gpu0]         asyncio_mode=False,
-[gpu0]         ^^^^^^^^^^^^^^^^^^^
-[gpu0]     ...<3 lines>...
-[gpu0]         renderer=renderer,
-[gpu0]         ^^^^^^^^^^^^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 729, in __init__
-[gpu0]     with launch_core_engines(
-[gpu0]          ~~~~~~~~~~~~~~~~~~~^
-[gpu0]         vllm_config, executor_class, log_stats, addresses
-[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]     ) as engine_launch:
-[gpu0]     ^
-[gpu0]   File "/usr/lib/python3.13/contextlib.py", line 148, in __exit__
-[gpu0]     next(self.gen)
-[gpu0]     ~~~~^^^^^^^^^^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1393, in launch_core_engines
-[gpu0]     wait_for_engine_startup(
-[gpu0]     ~~~~~~~~~~~~~~~~~~~~~~~^
-[gpu0]         handshake_socket,
-[gpu0]         ^^^^^^^^^^^^^^^^^
-[gpu0]     ...<4 lines>...
-[gpu0]         launch,
-[gpu0]         ^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1477, in wait_for_engine_startup
-[gpu0]     raise RuntimeError(
-[gpu0]     ...<8 lines>...
-[gpu0]     )
-[gpu0] RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
-RESULT {"kind":"failed","min":1.6,"job":"eval","name":"base","error":"RuntimeError('Engine core initialization failed. See root cause above. Failed core proc(s): {}')"}
-[gpu0] W1203 04:25:10.238000 202 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
-[gpu0] W1203 04:25:10.239000 202 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
-[gpu0] W1203 04:25:10.239000 202 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
-[gpu0] Traceback (most recent call last):
-[gpu0]   File "/kaggle/working/src/scripts/rl/vllm_test.py", line 85, in <module>
-[gpu0]     pm, log, sec = train_grpo(model, tok, ts, epochs=1, lr=2e-5, seed=0, out_dir=str(out / "trl_vllm"),
-[gpu0]                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]                               k=8, max_new=a.max_new, use_vllm=True, vllm_memory=0.35)
-[gpu0]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]   File "/kaggle/working/src/dv/rl.py", line 173, in train_grpo
-[gpu0]     trainer = GRPOTrainer(model=model, reward_funcs=[reward_fn(workers)], args=cfg, train_dataset=ds,
-[gpu0]                           processing_class=tok, peft_config=lora, callbacks=callbacks)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/trl/trainer/grpo_trainer.py", line 523, in __init__
-[gpu0]     model = get_peft_model(model, peft_config, **get_peft_model_kwargs)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py", line 198, in get_peft_model
-[gpu0]     return MODEL_TYPE_TO_PEFT_MODEL_MAPPING[peft_config.task_type](
-[gpu0]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-[gpu0]         model,
-[gpu0]         ^^^^^^
-[gpu0]     ...<3 lines>...
-[gpu0]         low_cpu_mem_usage=low_cpu_mem_usage,
-[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 2082, in __init__
-[gpu0]     super().__init__(model, peft_config, adapter_name, **kwargs)
-[gpu0]     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 177, in __init__
-[gpu0]     self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)
-[gpu0]                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 344, in __init__
-[gpu0]     self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)
-[gpu0]     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 978, in inject_adapter
-[gpu0]     self._create_and_replace(
-[gpu0]     ~~~~~~~~~~~~~~~~~~~~~~~~^
-[gpu0]         peft_config, adapter_name, target, target_name, parent, current_key=key
-[gpu0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[gpu0]     )
-[gpu0]     ^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 389, in _create_and_replace
-[gpu0]     new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 552, in _create_new_module
-[gpu0]     new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py", line 160, in dispatch_torchao
-[gpu0]     if not is_torchao_available():
-[gpu0]            ~~~~~~~~~~~~~~~~~~~~^^
-[gpu0]   File "/usr/local/lib/python3.13/dist-packages/peft/import_utils.py", line 162, in is_torchao_available
-[gpu0]     raise ImportError(
-[gpu0]     ...<2 lines>...
-[gpu0]     )
-[gpu0] ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported
-RESULT {"kind":"failed","min":1.9,"job":"trl","name":null,"error":"ImportError('Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported')"}
-done, 0.03 h
+RESULT {"kind":"setup","min":0.3,"gpus":2,"warm_adapter":"/kaggle/input/notebooks/<kaggle-user>/datavalue-r1-warmup/warm_s0"}
+[gpu0] W1203 05:40:40.170000 88 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[gpu0] W1203 05:40:40.170000 88 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[gpu0] W1203 05:40:40.171000 88 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[gpu1] W1203 05:40:54.289000 89 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[gpu1] W1203 05:40:54.290000 89 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[gpu1] W1203 05:40:54.291000 89 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[gpu0] (MainProcess pid=88) INFO 12-03 05:40:57 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': 'Qwen/Qwen2.5-Coder-0.5B-Instruct'}
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:40:57 [arg_utils.py:2015] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:01 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': '/kaggle/working/merged_warm'}
+[gpu1] (MainProcess pid=89) WARNING 12-03 05:41:01 [arg_utils.py:2015] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:13 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:13 [model.py:2560] Casting torch.bfloat16 to torch.float16.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:13 [model.py:2214] Using max model len 2048
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:13 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:13 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:16 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:16 [model.py:2214] Using max model len 2048
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:16 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:16 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:18 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_746469693aa341c3bf8d6a7c67f2cbc3 backend=nccl
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:18 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:19 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:20 [model_runner.py:412] Loading model from scratch...
+[gpu0] (MainProcess pid=88) ERROR 12-03 05:41:20 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:21 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:21 [base_loader.py:95] Initializing model took 1.429090 seconds
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:21 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_3e09ccbd722b4bfbbb97242dd6228099 backend=nccl
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:22 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 0.92 GiB. Available RAM: 4.49 GiB.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:22 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:22 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.0.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.1.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.10.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.11.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.12.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.13.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.14.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.15.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.16.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.17.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.18.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.19.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.2.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.20.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.21.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.22.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.23.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.3.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.4.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.5.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.6.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.7.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.8.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight layers.9.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:22 [utils.py:345] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:22 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:23 [model_runner.py:412] Loading model from scratch...
+[gpu1] (MainProcess pid=89) ERROR 12-03 05:41:23 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:24 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:25 [base_loader.py:95] Initializing model took 1.456717 seconds
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:25 [weight_utils.py:1154] Filesystem type for checkpoints: EXT4. Checkpoint size: 0.92 GiB. Available RAM: 4.43 GiB.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:25 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:25 [model_runner.py:441] Model loading took 0.93 GiB memory and 5.745561 seconds
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:41:25 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:25 [torch_utils.py:301] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:25 [utils.py:419] Using LBNHC KV cache layout.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:27 [model_runner.py:441] Model loading took 0.93 GiB memory and 4.783009 seconds
+[gpu1] (MainProcess pid=89) WARNING 12-03 05:41:27 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:27 [torch_utils.py:301] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:27 [utils.py:419] Using LBNHC KV cache layout.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:28 [monitor.py:40] [backbone] Starting torch.compile
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:30 [monitor.py:40] [backbone] Starting torch.compile
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:34 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/7938cd72ac/rank_0_0/backbone for vLLM's torch.compile
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:34 [backends.py:1167] [backbone] Dynamo bytecode transform time: 6.35 s
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:36 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/ddcdaf5981/rank_0_0/backbone for vLLM's torch.compile
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:36 [backends.py:1167] [backbone] Dynamo bytecode transform time: 6.72 s
+[gpu0] [rank0]:W1203 05:41:41.921000 88 torch/_inductor/utils.py:1806] Not enough SMs to use max_autotune_gemm mode
+[gpu1] [rank0]:W1203 05:41:41.967000 89 torch/_inductor/utils.py:1806] Not enough SMs to use max_autotune_gemm mode
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:44 [backends.py:421] [backbone] Compiling a graph for compile range (1, 8192) takes 9.78 s
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:46 [backends.py:421] [backbone] Compiling a graph for compile range (1, 8192) takes 9.23 s
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:48 [backends.py:952] collected artifacts: 25 entries, 3 artifacts, 3960486 bytes total
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:48 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/36f07fdd9e3afc30a49467118499ec2cd161bea7e376e5b7abf1ae40194e559a/rank_0_0/model
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:48 [monitor.py:62] [backbone] torch.compile took 20.47 s in total
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:48 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.01 s
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:50 [backends.py:952] collected artifacts: 25 entries, 3 artifacts, 4019349 bytes total
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:50 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/ca450424e9e92f2fb1faf3dfcf8b3cbc938c03151e34c1149f3b295f63d6be87/rank_0_0/model
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:50 [monitor.py:62] [backbone] torch.compile took 20.59 s in total
+[gpu1] (MainProcess pid=89) INFO 12-03 05:41:50 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.02 s
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:59 [gpu_worker.py:795] Available KV cache memory: 10.95 GiB
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:59 [kernel_warmup.py:294] JIT kernel warmup starting.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:41:59 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:01 [gpu_worker.py:795] Available KV cache memory: 10.95 GiB
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:01 [kernel_warmup.py:294] JIT kernel warmup starting.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:01 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:42:25 [model_runner.py:1216] Graph capturing finished in 6 secs, took 0.34 GiB
+[gpu0] (MainProcess pid=88) INFO 12-03 05:42:25 [gpu_worker.py:1175] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.85, 12.38 GiB). Actual usage is 1.17 GiB for consumed memory (weights + non-torch), 0.26 GiB for peak activation, and 0.34 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=11235384628` (10.46 GiB) to fit into requested memory, or `--kv-cache-memory=13420489216` (12.5 GiB) to fully utilize gpu memory. Current kv cache memory in use is 10.95 GiB.
+[gpu0] (MainProcess pid=88) WARNING 12-03 05:42:27 [extensible_kv_cache.py:662] gpu_memory_utilization=0.85 caps this instance at 12.38 GiB, keeping 1.04 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:42:27 [extensible_kv_cache.py:693] Memory after warmup: 12.85 GiB free, 0.05 GiB committed to the KV cache, 0.37 GiB kept for transient activations (0.3 GiB allocated at peak, 0.37 GiB of torch reservation growth); 14272 KV cache blocks (10.45 GiB) fit within the requested 12.38 GiB. Torch may reserve up to 3.17 GiB.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:42:27 [kv_cache_utils.py:1168] GPU KV cache size: 913,408 tokens, Maximum concurrency for 2,048 tokens per request: 446.00x
+[gpu0] (MainProcess pid=88) INFO 12-03 05:42:27 [extensible_kv_cache.py:536] Extended KV cache to 14272 blocks (10.45 GiB).
+[gpu0] (MainProcess pid=88) INFO 12-03 05:42:27 [core.py:451] init engine (profile, create kv cache, warmup model) took 61.69 s (compilation: 20.47 s)
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:27 [model_runner.py:1216] Graph capturing finished in 6 secs, took 0.34 GiB
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:27 [gpu_worker.py:1175] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.85, 12.38 GiB). Actual usage is 1.17 GiB for consumed memory (weights + non-torch), 0.26 GiB for peak activation, and 0.34 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=11235384628` (10.46 GiB) to fit into requested memory, or `--kv-cache-memory=13420489216` (12.5 GiB) to fully utilize gpu memory. Current kv cache memory in use is 10.95 GiB.
+[gpu0] (MainProcess pid=88) INFO 12-03 05:42:27 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[gpu1] (MainProcess pid=89) WARNING 12-03 05:42:28 [extensible_kv_cache.py:662] gpu_memory_utilization=0.85 caps this instance at 12.38 GiB, keeping 1.04 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:28 [extensible_kv_cache.py:693] Memory after warmup: 12.85 GiB free, 0.05 GiB committed to the KV cache, 0.37 GiB kept for transient activations (0.3 GiB allocated at peak, 0.37 GiB of torch reservation growth); 14272 KV cache blocks (10.45 GiB) fit within the requested 12.38 GiB. Torch may reserve up to 3.17 GiB.
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:28 [kv_cache_utils.py:1168] GPU KV cache size: 913,408 tokens, Maximum concurrency for 2,048 tokens per request: 446.00x
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:28 [extensible_kv_cache.py:536] Extended KV cache to 14272 blocks (10.45 GiB).
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:28 [core.py:451] init engine (profile, create kv cache, warmup model) took 61.04 s (compilation: 20.59 s)
+[gpu1] (MainProcess pid=89) INFO 12-03 05:42:29 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+RESULT {"kind":"vllm_eval","min":21.4,"name":"warm","n":16,"pass_rate":0.329833984375,"greedy_pass":0.39453125,"comp_tokens":260.677490234375,"truncated":0.0615234375,"load_sec":95,"sample_and_test_sec":1091,"greedy_sec":49,"completions":4096,"per_task":[0.9375,0.1875,0.0,0.0,0.1875,0.0,0.8125,0.9375,0.0625,0.0,0.0,0.4375,0.0,0.0625,0.0,0.75,0.125,0.5625,0.0,0.125,0.0625,1.0,0.1875,0.4375,1.0,0.0,0.0625,0.375,0.25,0.125,0.375,0.0,0.0625,0.0,0.4375,0.75,0.8125,0.5,0.125,0.25,0.125,0.375,0.4375,0.0,0.125,0.4375,0.4375,1.0,0.0,0.9375,0.625,0.0,0.1875,1.0,0.0,0.0,0.375,0.25,0.0625,0.0625,1.0,0.0,0.0,0.0,0.125,0.0,0.25,0.0,0.625,0.0,0.0,0.0,0.9375,0.1875,0.3125,0.0625,0.0,0.6875,0.9375,0.25,0.0,0.25,0.3125,0.75,0.75,0.875,0.3125,0.875,0.875,0.25,0.6875,0.0,0.3125,0.9375,0.375,0.125,0.875,0.0,0.0,0.9375,0.125,0.0,0.125,0.3125,0.6875,0.0,0.9375,0.0,0.5,0.125,0.9375,0.3125,0.0,0.4375,0.625,0.5,0.0,0.0625,0.75,0.9375,0.0625,0.0,0.125,0.875,0.0,0.0,0.875,0.0,0.0,0.0,0.25,0.8125,0.0,0.0625,0.25,0.0,0.375,0.375,0.9375,0.0625,0.0,0.125,0.1875,0.4375,0.75,0.0625,0.3125,1.0,0.8125,0.9375,0.875,0.0,1.0,0.0,0.0625,0.9375,0.0,0.6875,0.0,0.0,0.0,0.0,0.1875,0.0,0.0625,0.875,0.1875,0.0625,0.25,0.0625,0.375,0.75,0.6875,0.625,0.4375,0.75,0.875,0.125,0.9375,0.1875,0.0625,0.0625,0.75,0.125,0.0,0.25,0.4375,0.0,0.0,0.125,0.25,0.125,0.0,0.0625,0.0,0.125,0.1875,0.0,0.6875,0.3125,0.0625,0.25,0.0625,0.375,0.125,0.0,0.125,0.5,0.0625,0.1875,0.125,0.0625,0.1875,1.0,0.9375,0.0,0.0,0.9375,0.375,0.9375,0.0,0.5625,1.0,0.0,0.0,0.0,0.3125,0.125,0.0625,0.0625,0.125,0.25,0.1875,0.0,1.0,0.9375,0.3125,0.75,0.125,0.8125,0.625,0.75,0.0,0.3125,0.3125,0.3125,0.0,1.0,1.0,0.875,0.0,0.4375,0.875,0.0,0.0,0.0625]}
+RESULT {"kind":"vllm_eval","min":21.8,"name":"base","n":16,"pass_rate":0.2119140625,"greedy_pass":0.28515625,"comp_tokens":327.729736328125,"truncated":0.11328125,"load_sec":108,"sample_and_test_sec":1111,"greedy_sec":55,"completions":4096,"per_task":[0.6875,0.0625,0.0,0.0,0.0,0.0,0.625,0.5625,0.0,0.0,0.0,0.1875,0.125,0.0,0.0,0.25,0.125,0.125,0.0,0.0,0.0,0.8125,0.0,0.25,0.75,0.0,0.0,0.25,0.1875,0.125,0.1875,0.0,0.0625,0.0,0.0,0.75,0.8125,0.375,0.0625,0.625,0.0,0.125,0.1875,0.0,0.125,0.125,0.375,0.75,0.0,0.6875,0.6875,0.0625,0.125,0.5,0.0,0.0625,0.1875,0.1875,0.125,0.0625,0.6875,0.0,0.0,0.0,0.0,0.0,0.125,0.0,0.5,0.0,0.0,0.0,0.5625,0.0,0.125,0.0,0.125,0.3125,0.875,0.1875,0.0625,0.3125,0.1875,0.75,0.25,0.875,0.25,0.4375,0.5625,0.1875,0.3125,0.0,0.3125,0.8125,0.25,0.0,0.5625,0.0,0.0,0.5,0.0,0.0,0.125,0.25,0.25,0.0,0.625,0.0,0.375,0.0,0.3125,0.375,0.0,0.3125,0.625,0.1875,0.0,0.0625,0.4375,0.75,0.125,0.0625,0.125,0.25,0.0,0.0,0.625,0.0,0.0,0.0,0.0,0.4375,0.0,0.0,0.125,0.0,0.0625,0.0625,0.75,0.0625,0.0,0.125,0.1875,0.25,0.5625,0.0,0.0,0.875,0.5625,0.375,0.5,0.0,1.0,0.0,0.0,0.875,0.0625,0.4375,0.0,0.0,0.0,0.0,0.0625,0.0,0.0,0.875,0.0,0.0,0.125,0.1875,0.0625,0.5,0.5,0.375,0.125,0.5625,0.3125,0.0625,0.6875,0.125,0.0,0.0625,0.875,0.0,0.0,0.0625,0.25,0.0,0.0,0.125,0.0625,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0,0.625,0.125,0.25,0.0,0.0,0.25,0.125,0.0,0.0625,0.1875,0.0625,0.125,0.0,0.1875,0.0625,0.9375,0.5625,0.0,0.0,0.375,0.1875,0.375,0.0,0.0625,0.8125,0.0,0.0,0.0,0.25,0.0625,0.0,0.0625,0.0,0.125,0.0,0.0,0.4375,0.6875,0.25,0.625,0.0,0.4375,0.6875,0.3125,0.0,0.125,0.0625,0.25,0.0,0.875,0.625,0.4375,0.0625,0.375,0.25,0.0,0.0,0.0]}
+[gpu0] W1203 06:02:14.143000 10085 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[gpu0] W1203 06:02:14.144000 10085 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[gpu0] W1203 06:02:14.145000 10085 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[gpu0] (MainProcess pid=10085) ERROR 12-03 06:02:28 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[gpu0] [rank0]:W1203 06:02:44.013000 10085 torch/_inductor/utils.py:1806] Not enough SMs to use max_autotune_gemm mode
+[gpu0] {'loss': '0.04688', 'grad_norm': '0.1022', 'learning_rate': '2e-05', 'num_tokens': '2.69e+04', 'completions/mean_length': '279.3', 'completions/min_length': '33', 'completions/max_length': '512', 'completions/clipped_ratio': '0.0625', 'completions/mean_terminated_length': '263.8', 'completions/min_terminated_length': '33', 'completions/max_terminated_length': '450', 'rewards/unit_tests/mean': '0.3594', 'rewards/unit_tests/std': '0.4836', 'reward': '0.3594', 'reward_std': '0.4836', 'frac_reward_zero_std': '0.375', 'sampling/sampling_logp_difference/mean': '0.001257', 'sampling/sampling_logp_difference/max': '0.03137', 'sampling/importance_sampling_ratio/min': '0.8785', 'sampling/importance_sampling_ratio/mean': '0.9992', 'sampling/importance_sampling_ratio/max': '1.143', 'entropy': '0.4418', 'clip_ratio/low_mean': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/region_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0', 'step_time': '31.64', 'epoch': '0.5'}
+[gpu0] {'loss': '-0.006474', 'grad_norm': '0.08515', 'learning_rate': '2e-05', 'num_tokens': '5.59e+04', 'completions/mean_length': '324.5', 'completions/min_length': '113', 'completions/max_length': '512', 'completions/clipped_ratio': '0.0625', 'completions/mean_terminated_length': '312', 'completions/min_terminated_length': '113', 'completions/max_terminated_length': '478', 'rewards/unit_tests/mean': '0.1719', 'rewards/unit_tests/std': '0.3803', 'reward': '0.1719', 'reward_std': '0.3803', 'frac_reward_zero_std': '0.375', 'sampling/sampling_logp_difference/mean': '0.00112', 'sampling/sampling_logp_difference/max': '0.03679', 'sampling/importance_sampling_ratio/min': '0.7784', 'sampling/importance_sampling_ratio/mean': '0.9981', 'sampling/importance_sampling_ratio/max': '1.171', 'entropy': '0.3524', 'clip_ratio/low_mean': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/region_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0', 'step_time': '30.96', 'epoch': '1'}
+[gpu0] {'train_runtime': '66.06', 'train_samples_per_second': '0.242', 'train_steps_per_second': '0.03', 'train_loss': '0.0202', 'epoch': '1'}
+RESULT {"kind":"trl_vllm","min":24.4,"steps":2,"train_sec":66,"step_time":[31.6,31.0],"reward":[0.359,0.172],"length":[279,325]}
+done, 0.41 h
 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
   cells[i][c] = re.sub('\\\\\|', '|', cell)
 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
   text = re.sub(r'_', '\_', text) # Escape underscores in display text
 [NbConvertApp] Converting notebook __script__.ipynb to html
-[NbConvertApp] Writing 441220 bytes to __results__.html
+[NbConvertApp] Writing 441808 bytes to __results__.html

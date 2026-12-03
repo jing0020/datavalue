@@ -38,7 +38,7 @@ comparable. Estimated 4–4.5 h on Kaggle.
 - **The measurement now lacks power.** A 32-task batch gains about +0.01,
   roughly one noise unit.
 - **Next:**
-  - make generation fast (vLLM);
+  - make generation fast (vLLM; done, see below);
   - re-run the validation with larger batches (about 128 tasks) and a
     lower-noise evaluation (16 samples per held-out task), several seeds;
   - only then start R2/R3.
@@ -48,21 +48,38 @@ comparable. Estimated 4–4.5 h on Kaggle.
 From the R1 warm checkpoint (its adapter is in the R1 job's Kaggle output, which
 later jobs mount), run mixed, control and random batches of about 128 tasks,
 2–3 seeds each. Evaluate on the 256 held-out tasks with 16 samples each, using
-vLLM. Same pass criterion as R1.
+vLLM (tested; see below). Same pass criterion as R1.
 
-## Speed
+## Speed: vLLM works on the T4 (tested 3 Dec 2026)
 
-Generation dominates the cost: about 47 s per 64 completions with Hugging Face
-generation on a T4, and 16 min per held-out evaluation. After R1 this is
-a prerequisite, not an optimisation. A separate small job will test vLLM on
-Kaggle's T4. vLLM pins its own torch version, so it is tested in isolation
-first. The job checks two things:
-- throughput;
-- that vLLM's sampled pass rates match the Hugging Face evaluator's on the
-  same model.
+`scripts/rl/vllm_test.py`; log `results/rl/vllm_test/log.txt`; 0.4 h.
+- **Setup.** vLLM 0.34, the version TRL 1.19 needs, runs on the T4 with its
+  Triton attention backend. Two setup fixes were needed: remove Kaggle's
+  preinstalled torchao 0.10, and run vLLM's engine in-process
+  (`VLLM_ENABLE_V1_MULTIPROCESSING=0`).
+- **Accuracy.** vLLM agrees with the Hugging Face evaluator on the same models
+  (256 held-out tasks; vLLM with 16 samples each):
 
-If both hold, vLLM is used for evaluation and for TRL's rollouts
-(`use_vllm`, colocate mode).
+| Model | HF pass rate (4 samples, two runs) | vLLM pass rate (16 samples) | HF greedy | vLLM greedy | Tokens HF / vLLM |
+|---|---|---|---|---|---|
+| Untrained 0.5B | 0.196 / 0.213 | 0.212 | 0.289 | 0.285 | 323 / 328 |
+| R1 warm checkpoint | 0.326 / 0.326 | 0.330 | 0.391 | 0.395 | 261 / 261 |
+
+- **Evaluation speed.** 4,096 sampled completions plus their unit tests took
+  18 min, against 16 min for 1,280 with Hugging Face. That is 4× the samples in
+  about the same time. Generation alone is roughly 4–5× faster.
+- **The unit tests are now the bottleneck.** Both GPU workers share Kaggle's 4
+  CPUs, and running tests takes about 40% of evaluation time. Running several
+  tests per process, or a pre-forked runner, would cut this.
+- **Training speed.** A TRL GRPO step with vLLM rollouts (colocate mode) takes
+  31 s, against about 80 s with Hugging Face generation: 2.6× faster.
+
+Consequence: R1b, R2 and R3 use vLLM for rollouts and evaluation, with 16
+evaluation samples per held-out task.
+
+**R1b sizing.** 128 tasks × 2 epochs = 32 steps (about 17 min) plus one 18-min
+evaluation is about 35 min per run per GPU. Mixed, control and random batches ×
+3 seeds is 9 runs: about 3 h of session time on two GPUs.
 
 ## R2 and R3 (unchanged in purpose, sized after R1)
 

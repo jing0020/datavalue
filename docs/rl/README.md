@@ -14,4 +14,4 @@ quality) predict which tasks make the model learn more?
 Code: `dv/codeenv.py` (tasks, sandboxed test runner), `dv/rl.py` (GRPO via TRL,
 evaluation), `scripts/rl/` (one script per experiment). Logs: `results/rl/`.
 
-Status (2 Dec 2026): R0 and R1 done. Next: vLLM speed test, then R1b (validation with larger batches and lower-noise evaluation), then R2/R3.
+Status (3 Dec 2026): R0, R1 and the vLLM test done. vLLM agrees with the Hugging Face evaluator, makes 16-sample evaluation as cheap as 4-sample was, and makes GRPO steps 2.6× faster. Next (week of 5 Dec): R1b (validation with 128-task batches), then R2/R3.
