@@ -140,7 +140,8 @@ def reward_fn(workers: int = 8):
 
 def train_grpo(model, tok, tasks, epochs: int, lr: float, seed: int, out_dir: str, k: int = 8,
                tasks_per_step: int = 8, algo: str = "grpo", lora_r: int = 16, max_new: int = 512,
-               micro_batch: int = 8, workers: int = 8, callbacks=None):
+               micro_batch: int = 8, workers: int = 8, callbacks=None, use_vllm: bool = False,
+               vllm_memory: float = 0.3):
     """GRPO with LoRA on `tasks` for `epochs` passes, starting from `model`
     (a plain base model). -> (trained PEFT model, per-step log, seconds)."""
     from datasets import Dataset
@@ -163,7 +164,10 @@ def train_grpo(model, tok, tasks, epochs: int, lr: float, seed: int, out_dir: st
         num_iterations=1, gradient_checkpointing=True,
         fp16=cuda and half == torch.float16, bf16=cuda and half == torch.bfloat16,
         logging_steps=1, save_strategy="no", report_to=[], disable_tqdm=True,
-        use_cpu=not cuda, dataloader_num_workers=0)
+        use_cpu=not cuda, dataloader_num_workers=0,
+        # vLLM generates the rollouts inside this process ("colocate"), sharing the GPU
+        use_vllm=use_vllm, vllm_mode="colocate", vllm_gpu_memory_utilization=vllm_memory,
+        vllm_max_model_length=2048 if use_vllm else None)
     lora = LoraConfig(r=lora_r, lora_alpha=2 * lora_r, lora_dropout=0.0, task_type="CAUSAL_LM",
                       target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
     trainer = GRPOTrainer(model=model, reward_funcs=[reward_fn(workers)], args=cfg, train_dataset=ds,
