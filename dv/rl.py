@@ -141,9 +141,11 @@ def reward_fn(workers: int = 8):
 def train_grpo(model, tok, tasks, epochs: int, lr: float, seed: int, out_dir: str, k: int = 8,
                tasks_per_step: int = 8, algo: str = "grpo", lora_r: int = 16, max_new: int = 512,
                micro_batch: int = 8, workers: int = 8, callbacks=None, use_vllm: bool = False,
-               vllm_memory: float = 0.3):
+               vllm_memory: float = 0.3, post=None):
     """GRPO with LoRA on `tasks` for `epochs` passes, starting from `model`
-    (a plain base model). -> (trained PEFT model, per-step log, seconds)."""
+    (a plain base model). -> (trained PEFT model, per-step log, seconds), plus
+    `post(trainer)`'s result when `post` is given (e.g. an evaluation that reuses
+    the trainer's vLLM engine)."""
     from datasets import Dataset
     from peft import LoraConfig
     from trl import GRPOConfig, GRPOTrainer
@@ -174,4 +176,7 @@ def train_grpo(model, tok, tasks, epochs: int, lr: float, seed: int, out_dir: st
                           processing_class=tok, peft_config=lora, callbacks=callbacks)
     t = time.time()
     trainer.train()
-    return trainer.model, trainer.state.log_history, time.time() - t
+    sec = time.time() - t
+    if post is not None:
+        return trainer.model, trainer.state.log_history, sec, post(trainer)
+    return trainer.model, trainer.state.log_history, sec
