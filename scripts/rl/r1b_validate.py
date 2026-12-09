@@ -45,6 +45,7 @@ p.add_argument("--k", type=int, default=8)
 p.add_argument("--eval-n", type=int, default=16)
 p.add_argument("--max-new", type=int, default=512)
 p.add_argument("--hours", type=float, default=9.0, help="start no job after this")
+p.add_argument("--only", nargs="*", default=None, help="run only these job ids (e.g. random|s0 baseline)")
 p.add_argument("--no-vllm", action="store_true")
 p.add_argument("--data", default=None, help="local KodCode parquet; downloaded if absent")
 p.add_argument("--out-dir", default="/kaggle/working" if os.environ.get("KAGGLE_KERNEL_RUN_TYPE") else "out_r1b")
@@ -151,6 +152,8 @@ for s in a.seeds:
     jobs += [{"kind": "train", "id": f"{b}|s{s}", "batch": b, "seed": s, "tasks": draws[b],
               "warm_p_mean": float(np.mean([wp[i] for i in draws[b]])),
               "mixed_share": float(np.mean([0 < wp[i] < 1 for i in draws[b]]))} for b in a.batches]
+if a.only is not None:
+    jobs = [j for j in jobs if j["id"] in set(a.only)]
 need = set(held_ids) | {i for j in jobs for i in j.get("tasks", [])}
 by_id = {t["id"]: t for t in load_tasks(a.data)}
 spec = {"t0": T0, "adapter": adapter, "heldout": held_ids,

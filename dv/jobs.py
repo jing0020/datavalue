@@ -34,7 +34,10 @@ def run_workers(script: str, argv: list[str], job_lists: list[list[dict]], spec:
             continue
         f = out / f"worker{i}_{len(list(out.glob('worker*.json')))}.json"
         f.write_text(json.dumps({**spec, "jobs": jobs}))
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(i) if n_gpu else "")
+        # Each worker gets its own torch.distributed port: vLLM's colocated engine
+        # (and TRL) set up a single-process group on MASTER_PORT, and two workers
+        # on the default 29500 collide.
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(i) if n_gpu else "", MASTER_PORT=str(29500 + 17 * (i + 1)))
         procs.append((i, subprocess.Popen([sys.executable, "-u", script, "--worker", str(f)] + argv, env=env,
                                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
     lines, lock = [], threading.Lock()
