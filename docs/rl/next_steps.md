@@ -43,7 +43,7 @@ comparable. Estimated 4–4.5 h on Kaggle.
     lower-noise evaluation (16 samples per held-out task), several seeds;
   - only then start R2/R3.
 
-## R1b: validation with power (next week's quota)
+## R1b: validation with power (done 9 Dec; results in `r1b_results.md`)
 
 From the R1 warm checkpoint (its adapter is in the R1 job's Kaggle output, which
 later jobs mount), run mixed, control and random batches of about 128 tasks,
@@ -81,7 +81,17 @@ evaluation samples per held-out task.
 evaluation is about 35 min per run per GPU. Mixed, control and random batches ×
 3 seeds is 9 runs: about 3 h of session time on two GPUs.
 
-## R2 and R3 (unchanged in purpose, sized after R1)
+## After R1b (9 Dec 2026)
+
+1. **Warm-up 2.** Continue GRPO from the R1 warm checkpoint on new KodCode
+   tasks (not in R0's 768 or R1's warm-up set) and evaluate after each epoch.
+   Stop when held-out pass rate and completion length level off. Then check
+   that a control batch now gains about 0.
+2. **R2 design.** Random batches are the reference arm. Each arm's value is
+   its paired difference from a random batch of the same size and draw,
+   about 6 draws per arm, 128-task batches, 2 epochs.
+
+## R2 and R3 (unchanged in purpose)
 
 - **R2 controlled contrasts** from the warm checkpoint: p bands, distinct vs
   repeated tasks, full vs weakened tests, GRPO vs Dr. GRPO.
