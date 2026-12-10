@@ -174,6 +174,8 @@ def train_grpo(model, tok, tasks, epochs: int, lr: float, seed: int, out_dir: st
                       target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
     trainer = GRPOTrainer(model=model, reward_funcs=[reward_fn(workers)], args=cfg, train_dataset=ds,
                           processing_class=tok, peft_config=lora, callbacks=callbacks)
+    for c in callbacks or []:     # callbacks that need the trainer (e.g. its vLLM engine) get a handle
+        c.trainer = trainer
     t = time.time()
     trainer.train()
     sec = time.time() - t
