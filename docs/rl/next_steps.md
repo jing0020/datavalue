@@ -81,6 +81,18 @@ evaluation samples per held-out task.
 evaluation is about 35 min per run per GPU. Mixed, control and random batches ×
 3 seeds is 9 runs: about 3 h of session time on two GPUs.
 
+## After R1c (10 Dec 2026; results in `r1c_results.md`)
+
+Warm-up 2 worked: from the warm-2 checkpoint (held-out 0.50) the no-signal
+control gains 0. But a random 128-task batch now gains only about +0.01, so R2
+needs more statistical power than planned:
+- **Larger profiled pool.** Profile about 2,000–3,000 new KodCode tasks at
+  warm-2 (8 samples each, vLLM: about 1.5–2 h on two GPUs), so that p-band and
+  diversity arms can each be drawn many times without overlap.
+- **More signal per run.** 256-task batches, or 4 epochs, to roughly double
+  the effect; to be decided from one quick pilot.
+- **Draws.** 8 or more paired draws per arm, with random as the reference arm.
+
 ## After R1b (9 Dec 2026)
 
 1. **Warm-up 2.** Continue GRPO from the R1 warm checkpoint on new KodCode
