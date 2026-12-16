@@ -14,9 +14,10 @@ quality) predict which tasks make the model learn more?
 | `q2_prediction.md` | Phase 1 (Q2): how well cheap signals (few rollouts, cheaper-model rollouts, likelihood, hidden-state probes, task features) pick learnable tasks |
 | `r2_r4_results.md` | R2 (Q1: which pass-rate band trains best) and R4 (Q2: training on batches picked by cheap signals) |
 | `r3_results.md` | R3 (Q1: with learnability matched, do gradient alignment, test count or diversity matter?) |
-| `next_steps.md` | Option A plan and status; earlier R1 steps, speed-up |
+| `diagnostics.md` | Offline checks: the R3 alignment score was unreliable; easy tasks give larger gradients; how a cheaper model's pass-rate bands map onto a bigger target's |
+| `next_steps.md` | Option A plan and status; Phase 6 (gradient methods re-tested) and Phase 7 (7B scale-up) plans; earlier R1 steps |
 
 Code: `dv/codeenv.py` (tasks, sandboxed test runner), `dv/rl.py` (GRPO via TRL,
 evaluation), `scripts/rl/` (one script per experiment). Logs: `results/rl/`.
 
-Status (16 Dec 2026): option A phases 0–4 done (pool profiling, Q2 prediction, R2, R3, R4). Learnability is the main driver of RL task value (76% of the variance across arms); about 1 target rollout per task is enough to select for it, while signals without target rollouts are not. Next: the RL write-up.
+Status (16 Dec 2026): option A phases 0–4 done (pool profiling, Q2 prediction, R2, R3, R4). Learnability is the main driver of RL task value (76% of the variance across arms); about 1 target rollout per task is enough to select for it, while signals without target rollouts are not. R3's gradient-alignment test turned out to be unreliable; Phase 6 re-tests gradient methods on Kaggle from 19 Dec. Phase 7 (7B target) needs A100s.

@@ -29,14 +29,18 @@ agentic SWE tasks) waits for an A100.
 | 3 | R3, Q1 matched: learnability held level, vary gradient alignment, test count, diversity | done 14 Dec | `r3_results.md` |
 | 4 | R4, Q2 downstream: train on batches picked by cheap signals (k2, hybrid, probe, calibrated older checkpoint) | done 14 Dec | `r2_r4_results.md` |
 | 5 | RL write-up parallel to `docs/sft_results.md` | to do | |
+| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | scheduled from 19 Dec | `r6_results.md` |
+| 7 | Scale-up to a 7B target with a proxy ladder (A100) | planned; needs GPUs | |
 
 **Answers so far:**
 - **Q1:**
   - Learnability is the dominant factor: across 9 arms it explains 76% of the
     gain.
   - Nearly-solved tasks beat hardly-solved ones at the same p(1−p).
-  - With learnability matched, gradient alignment with the held-out set
-    *hurts*. Test count may help (weak). Diversity does not help.
+  - With learnability matched, R3's gradient-alignment arm trained worse
+    than random, but its score turned out to be unreliable
+    (`diagnostics.md`), so gradient alignment has not been fairly tested
+    yet (Phase 6). Test count may help (weak). Diversity does not help.
 - **Q2:**
   - About 1 target rollout per task (a hidden-state probe pre-filter, then 2
     rollouts) keeps all of the value.
@@ -44,6 +48,84 @@ agentic SWE tasks) waits for an A100.
   - A cheaper model's rollouts help only after calibration on about 100
     target-labelled tasks, and did not carry through to training value for
     the RL-trained target.
+
+## Phase 6: gradient methods re-tested at 0.5B (Kaggle, from 19 Dec 2026)
+
+R3 found that its gradient-alignment score was unreliable (`diagnostics.md`).
+Phase 6 rebuilds gradient signals properly. Arms are trained only on signals
+that pass an offline reliability check. Whatever passes is carried to the 7B
+phase.
+
+**6a. Gradients** (`scripts/rl/r6_grads.py`; one 2×T4 job, about 1.5–2 h):
+- **Targets:**
+  - *production probe:* 300 mixed pool tasks, excluded from selection;
+  - *oracle:* the 256 held-out evaluation tasks themselves, using their
+    mixed tasks. The job samples 8 warm-2 rollouts for each.
+- **Warmed LoRA, as in LESS.** A short warm-up: 24 Adam steps of the GRPO loss
+  on saved rollouts of 192 mixed pool tasks (8 tasks per step, the training
+  LoRA config, lr 2e-5). Gradients are taken at 3 checkpoints (steps 8, 16
+  and 24) and the scores averaged.
+- **For every task and checkpoint:**
+  - the full LoRA gradient (A and B), count-sketched to 16,384 numbers;
+  - its exact size;
+  - for candidates, also the Adam-preconditioned direction: the LESS formula
+    with momentum, and plain preconditioning g / √v.
+- **Score:** mean cosine with each target task's gradient (not with their
+  average).
+
+**6b. Reliability gate and manifest** (`scripts/rl/build_r6_manifest.py`; no
+GPU).
+- **Split-half agreement:** Spearman between scores from two random halves of
+  the target tasks, 20 splits. An alignment score is used for training only if
+  this is at least 0.7. The candidate scores are LESS with momentum, plain
+  preconditioned, and raw; the most reliable passing one is used.
+- **Candidates and strata:** as R3. Mixed pool tasks minus the probe set,
+  stratified by p, every arm with the same learnability mix.
+- **Arms (128 tasks, 8 draws, paired against matched):**
+  - *matched:* random within strata (the reference);
+  - *oracle_hi / oracle_lo:* top or bottom third by alignment with the
+    held-out tasks. This is the upper bound: if it does not beat matched,
+    drop alignment for RL;
+  - *probe_hi:* top third by alignment with the production probe, only if it
+    passes the gate;
+  - *gnorm_hi / gnorm_lo:* top or bottom third by gradient size. This tests
+    magnitude rather than direction, prompted by the easy-vs-hard result.
+
+**6c. Runs** (`scripts/rl/run_arms.py`). Two 2×T4 jobs, about 5 h each, for
+40–48 runs. Analysis with `scripts/rl/analyze_arms.py --ref matched`. Results
+in `r6_results.md`.
+
+**What carries to 7B.** A gradient signal is carried over only if its hi arm
+beats matched and its hi − lo difference is positive, both with a 95% interval
+above 0.
+
+**Schedule.** 6a is launched right after the quota reset (Saturday 19 Dec,
+00:00 UTC). 6b and 6c follow as soon as 6a finishes. Results are expected
+around 19 Dec, 12:00 UTC.
+
+## Phase 7: scale-up to a 7B target (needs A100s)
+
+- **Target:** Qwen2.5-Coder-7B-Instruct, with the same KodCode setup, LoRA GRPO
+  and 3,000-task pool. If the 7B solves too much of the pool, swap in harder
+  KodCode subsets so that about 30% or more of tasks are mixed.
+- **Proxy ladder:** 0.5B, 1.5B and 3B from the same family. 0.5B and 1.5B
+  rollouts on this pool already exist.
+- **Hardware:** 2× A100 80GB, so two runs go in parallel (1× works at half
+  speed; 40GB is tight); 16+ CPU cores for unit tests; about 100 GB of disk.
+- **Steps:**
+  1. Pilot: time a run and check that a never/always-solved control gains 0;
+     warm up only if it does not.
+  2. Profile the pool with the 7B, plus 3B proxy rollouts.
+  3. R2 bands: control, random, hard, middle, easy (40 runs).
+  4. Cheap signals: hybrid, calibrated 1.5B proxy, proxy hard band, k = 2 (32
+     runs).
+  5. Gradient arms that passed Phase 6 (16–24 runs).
+- **Budget:** about 90–100 runs at roughly 20–30 min. With profiling and
+  pilot, about 45–65 A100-hours (budget 80), or about 2 days on 2 GPUs. These
+  times are scaled from the T4 runs; the pilot measures them.
+- **Later:** agentic SWE (option B proper) only if the 7B results hold. It
+  needs an 8-GPU H100/A100-class node and Docker sandboxes, and likely
+  hundreds of GPU-hours, even with a reduced design (3 arms × 4 draws).
 
 ## R1: warm-up and validation (done; results in `r1_results.md`)
 

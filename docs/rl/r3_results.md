@@ -55,11 +55,13 @@ Within-signal contrasts, paired by draw:
 2. **Gradient alignment with a target set hurt.** The best-aligned third of
    tasks gave the smallest gain of any arm: −0.014 vs matched random, worse in
    all 8 draws. Their training also pushed answers longer (109 tokens vs 95).
-   A likely reason is that the dominant shared direction among the probe
-   gradients is a generic behaviour, answer length or style, not task skill.
-   Selecting for it then trains that behaviour instead of problem solving. In
-   this setting GradAlign/LearnAlign-style alignment is not a useful addition
-   to learnability.
+   *Correction (16 Dec):* the explanation first given here (a dominant shared
+   gradient direction such as answer length) is not supported. Later checks on
+   the saved gradients (`diagnostics.md`) found no dominant direction, and the
+   alignment score itself was unreliable: split-half agreement 0.31 with only
+   90 informative probe tasks. So R3 is not a fair test of gradient alignment.
+   Why its top third trained worse is unexplained. Phase 6 re-tests alignment
+   with a reliable score.
 3. **Stronger tests point the right way.** Tasks with many tests gained more
    than tasks with few (+0.007, 6 of 8 draws; the interval just touches 0).
    That fits the verifier-quality hypothesis: weak tests reward wrong code. It
