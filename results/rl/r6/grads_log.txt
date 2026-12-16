@@ -1,0 +1,190 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+ydata-profiling 4.18.4 requires numba<0.63,>=0.60, but you have numba 0.65.0 which is incompatible.
+litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.
+numba-cuda 0.28.2 requires cuda-core<1.0.0,>=0.5.1, but you have cuda-core 1.3.1 which is incompatible.
+cuml-cu13 26.6.0 requires numba<0.65.0,>=0.60.0, but you have numba 0.65.0 which is incompatible.
+cudf-cu13 26.6.0 requires numba<0.65.0,>=0.60.0, but you have numba 0.65.0 which is incompatible.
+cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 26.0.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.46.1 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-sdk<=1.42.1,>=1.39, but you have opentelemetry-sdk 1.46.1 which is incompatible.
+WARNING: Skipping torchao as it is not installed.
+W1216 03:42:53.287000 55 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1216 03:42:53.288000 55 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1216 03:42:53.288000 55 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 6/290 [00:00<00:15, 18.01it/s]
+Loading weights:   3%|▎         | 8/290 [00:00<00:26, 10.77it/s]
+Loading weights:   4%|▍         | 13/290 [00:00<00:15, 18.32it/s]
+Loading weights:   6%|▌         | 17/290 [00:00<00:14, 18.69it/s]
+Loading weights:   9%|▉         | 26/290 [00:01<00:09, 28.74it/s]
+Loading weights:  10%|█         | 30/290 [00:01<00:14, 18.36it/s]
+Loading weights:  12%|█▏        | 34/290 [00:01<00:14, 18.24it/s]
+Loading weights:  13%|█▎        | 39/290 [00:01<00:11, 21.36it/s]
+Loading weights:  14%|█▍        | 42/290 [00:02<00:14, 16.57it/s]
+Loading weights:  16%|█▌        | 47/290 [00:02<00:12, 20.21it/s]
+Loading weights:  20%|██        | 58/290 [00:02<00:07, 30.87it/s]
+Loading weights:  22%|██▏       | 64/290 [00:02<00:07, 32.22it/s]
+Loading weights:  23%|██▎       | 68/290 [00:03<00:11, 20.11it/s]
+Loading weights:  24%|██▍       | 71/290 [00:03<00:10, 21.27it/s]
+Loading weights:  26%|██▌       | 74/290 [00:03<00:11, 18.23it/s]
+Loading weights:  27%|██▋       | 77/290 [00:03<00:11, 18.92it/s]
+Loading weights:  28%|██▊       | 80/290 [00:03<00:11, 18.02it/s]
+Loading weights:  29%|██▉       | 85/290 [00:04<00:12, 16.47it/s]
+Loading weights:  32%|███▏      | 92/290 [00:04<00:08, 24.36it/s]
+Loading weights:  33%|███▎      | 96/290 [00:04<00:08, 22.21it/s]
+Loading weights:  34%|███▍      | 99/290 [00:04<00:08, 22.05it/s]
+Loading weights:  35%|███▌      | 102/290 [00:05<00:12, 15.58it/s]
+Loading weights:  36%|███▌      | 105/290 [00:05<00:10, 17.67it/s]
+Loading weights:  40%|███▉      | 115/290 [00:05<00:09, 18.12it/s]
+Loading weights:  41%|████      | 119/290 [00:05<00:08, 20.39it/s]
+Loading weights:  46%|████▌     | 132/290 [00:06<00:05, 29.25it/s]
+Loading weights:  47%|████▋     | 136/290 [00:06<00:05, 27.91it/s]
+Loading weights:  50%|████▉     | 144/290 [00:06<00:04, 35.35it/s]
+Loading weights:  51%|█████▏    | 149/290 [00:07<00:07, 19.31it/s]
+Loading weights:  53%|█████▎    | 153/290 [00:07<00:07, 18.98it/s]
+Loading weights:  55%|█████▍    | 159/290 [00:07<00:06, 20.50it/s]
+Loading weights:  56%|█████▌    | 162/290 [00:07<00:07, 17.26it/s]
+Loading weights:  57%|█████▋    | 165/290 [00:08<00:07, 16.92it/s]
+Loading weights:  60%|██████    | 175/290 [00:08<00:05, 20.68it/s]
+Loading weights:  62%|██████▏   | 179/290 [00:08<00:05, 20.73it/s]
+Loading weights:  63%|██████▎   | 182/290 [00:08<00:06, 16.70it/s]
+Loading weights:  66%|██████▌   | 191/290 [00:09<00:04, 23.90it/s](MainProcess pid=55) INFO 12-16 03:43:06 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': '/kaggle/input/notebooks/<kaggle-user>/datavalue-r1c-warmup2/warm2_s0'}
+(MainProcess pid=55) WARNING 12-16 03:43:06 [arg_utils.py:2015] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+
+Loading weights:  67%|██████▋   | 194/290 [00:09<00:04, 21.34it/s]
+Loading weights:  70%|███████   | 203/290 [00:09<00:02, 29.02it/s]
+Loading weights:  76%|███████▌  | 219/290 [00:09<00:01, 49.84it/s]
+Loading weights:  78%|███████▊  | 226/290 [00:09<00:01, 42.12it/s]
+Loading weights:  80%|████████  | 232/290 [00:10<00:01, 32.61it/s]
+Loading weights:  82%|████████▏ | 237/290 [00:10<00:02, 19.94it/s]
+Loading weights:  83%|████████▎ | 241/290 [00:10<00:02, 21.44it/s]
+Loading weights:  85%|████████▌ | 247/290 [00:11<00:01, 24.01it/s]
+Loading weights:  96%|█████████▌| 278/290 [00:11<00:00, 56.32it/s]
+Loading weights: 100%|██████████| 290/290 [00:11<00:00, 25.52it/s]
+(MainProcess pid=55) INFO 12-16 03:43:25 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=55) INFO 12-16 03:43:25 [model.py:2214] Using max model len 2048
+(MainProcess pid=55) INFO 12-16 03:43:25 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=55) INFO 12-16 03:43:25 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=55) INFO 12-16 03:43:29 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/kaggle/input/notebooks/<kaggle-user>/datavalue-r1c-warmup2/warm2_s0', speculative_config=None, tokenizer='/kaggle/input/notebooks/<kaggle-user>/datavalue-r1c-warmup2/warm2_s0', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/kaggle/input/notebooks/<kaggle-user>/datavalue-r1c-warmup2/warm2_s0, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(MainProcess pid=55) INFO 12-16 03:43:31 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_a8e394a6869647baa2604552b86dd7b9 backend=nccl
+(MainProcess pid=55) INFO 12-16 03:43:31 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=55) INFO 12-16 03:43:32 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(MainProcess pid=55) INFO 12-16 03:43:32 [model_runner.py:412] Loading model from scratch...
+(MainProcess pid=55) ERROR 12-16 03:43:32 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+(MainProcess pid=55) INFO 12-16 03:43:33 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].
+(MainProcess pid=55) INFO 12-16 03:43:34 [base_loader.py:95] Initializing model took 1.460651 seconds
+(MainProcess pid=55) INFO 12-16 03:43:34 [weight_utils.py:1154] Filesystem type for checkpoints: FUSE.GCSFUSE. Checkpoint size: 0.92 GiB. Available RAM: 4.99 GiB.
+(MainProcess pid=55) INFO 12-16 03:43:34 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (FUSE.GCSFUSE) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:03<00:00,  3.29s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:03<00:00,  3.29s/it]
+
+(MainProcess pid=55) INFO 12-16 03:43:37 [default_loader.py:543] Loading weights took 3.37 seconds
+RESULT {"kind":"plan","min":1.2,"model":"/kaggle/input/notebooks/<kaggle-user>/datavalue-r1c-warmup2/warm2_s0","mixed":1040,"probe":300,"candidates":740,"warm":192,"lora_params":8798208,"d":16384,"ckpts":[8,16,24],"gpus":2}
+(MainProcess pid=55) INFO 12-16 03:43:40 [model_runner.py:441] Model loading took 0.93 GiB memory and 8.074009 seconds
+(MainProcess pid=55) WARNING 12-16 03:43:40 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(MainProcess pid=55) INFO 12-16 03:43:40 [torch_utils.py:301] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=55) INFO 12-16 03:43:40 [utils.py:419] Using LBNHC KV cache layout.
+(MainProcess pid=55) INFO 12-16 03:43:43 [monitor.py:40] [backbone] Starting torch.compile
+(MainProcess pid=55) INFO 12-16 03:43:49 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/0fd90298e5/rank_0_0/backbone for vLLM's torch.compile
+(MainProcess pid=55) INFO 12-16 03:43:49 [backends.py:1167] [backbone] Dynamo bytecode transform time: 6.66 s
+[rank0]:W1216 03:43:56.062000 55 torch/_inductor/utils.py:1806] Not enough SMs to use max_autotune_gemm mode
+(MainProcess pid=55) INFO 12-16 03:43:59 [backends.py:421] [backbone] Compiling a graph for compile range (1, 8192) takes 9.09 s
+(MainProcess pid=55) INFO 12-16 03:44:03 [backends.py:952] collected artifacts: 25 entries, 3 artifacts, 4022335 bytes total
+(MainProcess pid=55) INFO 12-16 03:44:03 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/d5047e0b441f988d8a197b3afd20fa32ea56b8f2c2b4873ba1b0f71fc8ddc70e/rank_0_0/model
+(MainProcess pid=55) INFO 12-16 03:44:03 [monitor.py:62] [backbone] torch.compile took 20.30 s in total
+(MainProcess pid=55) INFO 12-16 03:44:03 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.01 s
+(MainProcess pid=55) INFO 12-16 03:44:14 [gpu_worker.py:795] Available KV cache memory: 10.95 GiB
+(MainProcess pid=55) INFO 12-16 03:44:14 [kernel_warmup.py:294] JIT kernel warmup starting.
+(MainProcess pid=55) INFO 12-16 03:44:14 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 15.82it/s]
+Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:02, 16.83it/s]
+Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:02, 17.32it/s]
+Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:02, 17.91it/s]
+Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:00<00:02, 18.31it/s]
+Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 17.20it/s]
+Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:00<00:02, 17.16it/s]
+Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:00<00:01, 17.62it/s]
+Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:01<00:01, 17.97it/s]
+Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:01<00:01, 18.51it/s]
+Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:01<00:01, 18.90it/s]
+Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:01<00:01, 19.20it/s]
+Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:01<00:01, 19.47it/s]
+Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:01, 19.72it/s]
+Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 19.16it/s]
+Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:01<00:00, 19.25it/s]
+Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:02<00:00, 18.82it/s]
+Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:02<00:00, 18.67it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:03<00:01,  5.94it/s]
+Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:03<00:01,  7.37it/s]
+Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:03<00:00,  8.78it/s]
+Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:03<00:00, 10.35it/s]
+Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:03<00:00, 11.95it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 13.20it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 14.16it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   9%|▊         | 3/35 [00:00<00:01, 21.61it/s]
+Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 21.93it/s]
+Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:00<00:01, 21.94it/s]
+Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 21.81it/s]
+Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:00<00:00, 22.01it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:00<00:00, 22.14it/s]
+Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:00<00:00, 22.30it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:01<00:00, 22.54it/s]
+Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:01<00:00, 22.42it/s]
+Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:01<00:00, 22.62it/s]
+Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:01<00:00, 23.10it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 22.56it/s]
+(MainProcess pid=55) INFO 12-16 03:44:42 [model_runner.py:1216] Graph capturing finished in 7 secs, took 0.34 GiB
+(MainProcess pid=55) INFO 12-16 03:44:42 [gpu_worker.py:1175] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.85, 12.38 GiB). Actual usage is 1.17 GiB for consumed memory (weights + non-torch), 0.26 GiB for peak activation, and 0.34 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=11235384628` (10.46 GiB) to fit into requested memory, or `--kv-cache-memory=13420489216` (12.5 GiB) to fully utilize gpu memory. Current kv cache memory in use is 10.95 GiB.
+(MainProcess pid=55) INFO 12-16 03:44:42 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=55) WARNING 12-16 03:44:43 [extensible_kv_cache.py:662] gpu_memory_utilization=0.85 caps this instance at 12.38 GiB, keeping 1.04 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(MainProcess pid=55) INFO 12-16 03:44:43 [extensible_kv_cache.py:693] Memory after warmup: 12.85 GiB free, 0.05 GiB committed to the KV cache, 0.37 GiB kept for transient activations (0.3 GiB allocated at peak, 0.37 GiB of torch reservation growth); 14272 KV cache blocks (10.45 GiB) fit within the requested 12.38 GiB. Torch may reserve up to 3.17 GiB.
+(MainProcess pid=55) INFO 12-16 03:44:43 [kv_cache_utils.py:1168] GPU KV cache size: 913,408 tokens, Maximum concurrency for 2,048 tokens per request: 446.00x
+(MainProcess pid=55) INFO 12-16 03:44:43 [extensible_kv_cache.py:536] Extended KV cache to 14272 blocks (10.45 GiB).
+(MainProcess pid=55) INFO 12-16 03:44:43 [core.py:451] init engine (profile, create kv cache, warmup model) took 63.41 s (compilation: 20.30 s)
+(MainProcess pid=55) INFO 12-16 03:44:44 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+RESULT {"kind":"warm_ckpt","min":3.2,"step":8,"sec":194}
+RESULT {"kind":"heldout_rollouts","min":3.9,"tasks":256,"mean_p":0.51171875,"mixed":96}
+RESULT {"kind":"warm_ckpt","min":5.5,"step":16,"sec":331}
+RESULT {"kind":"warm_ckpt","min":7.2,"step":24,"sec":430}
+RESULT {"kind":"targets","min":7.2,"probe":300,"heldout_mixed":96}
+RESULT {"kind":"progress","min":12.3,"ckpt":8,"group":"cand","done":200,"sec":308}
+RESULT {"kind":"progress","min":17.9,"ckpt":8,"group":"cand","done":400,"sec":642}
+RESULT {"kind":"progress","min":23.0,"ckpt":8,"group":"cand","done":600,"sec":949}
+RESULT {"kind":"group_done","min":26.9,"ckpt":8,"group":"cand","tasks":740,"sec":1186}
+RESULT {"kind":"progress","min":32.4,"ckpt":8,"group":"probe","done":200,"sec":329}
+RESULT {"kind":"group_done","min":35.1,"ckpt":8,"group":"probe","tasks":300,"sec":491}
+RESULT {"kind":"group_done","min":37.8,"ckpt":8,"group":"heldout","tasks":96,"sec":164}
+RESULT {"kind":"progress","min":43.4,"ckpt":16,"group":"cand","done":200,"sec":334}
+RESULT {"kind":"progress","min":49.0,"ckpt":16,"group":"cand","done":400,"sec":667}
+RESULT {"kind":"progress","min":54.5,"ckpt":16,"group":"cand","done":600,"sec":1000}
+RESULT {"kind":"group_done","min":58.4,"ckpt":16,"group":"cand","tasks":740,"sec":1235}
+RESULT {"kind":"progress","min":64.1,"ckpt":16,"group":"probe","done":200,"sec":338}
+RESULT {"kind":"group_done","min":66.9,"ckpt":16,"group":"probe","tasks":300,"sec":508}
+RESULT {"kind":"group_done","min":69.6,"ckpt":16,"group":"heldout","tasks":96,"sec":161}
+RESULT {"kind":"progress","min":75.1,"ckpt":24,"group":"cand","done":200,"sec":332}
+RESULT {"kind":"progress","min":80.7,"ckpt":24,"group":"cand","done":400,"sec":668}
+RESULT {"kind":"progress","min":86.2,"ckpt":24,"group":"cand","done":600,"sec":1001}
+RESULT {"kind":"group_done","min":90.2,"ckpt":24,"group":"cand","tasks":740,"sec":1239}
+RESULT {"kind":"progress","min":95.8,"ckpt":24,"group":"probe","done":200,"sec":338}
+RESULT {"kind":"group_done","min":98.7,"ckpt":24,"group":"probe","tasks":300,"sec":508}
+RESULT {"kind":"group_done","min":101.4,"ckpt":24,"group":"heldout","tasks":96,"sec":164}
+RESULT {"kind":"done","min":101.6,"sec":6094}
+done, 1.69 h
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 864935 bytes to __results__.html

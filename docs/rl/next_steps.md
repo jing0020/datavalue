@@ -29,7 +29,7 @@ agentic SWE tasks) waits for an A100.
 | 3 | R3, Q1 matched: learnability held level, vary gradient alignment, test count, diversity | done 14 Dec | `r3_results.md` |
 | 4 | R4, Q2 downstream: train on batches picked by cheap signals (k2, hybrid, probe, calibrated older checkpoint) | done 14 Dec | `r2_r4_results.md` |
 | 5 | RL write-up parallel to `docs/sft_results.md` | to do | |
-| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | 6a launched 16 Dec (`datavalue-r6-grads`, leftover quota); arms scheduled 19 Dec 00:10 UTC | `r6_results.md` |
+| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | 6a done 16 Dec: no alignment score passed the reliability gate; 40 gradient-size runs scheduled 19 Dec 00:10 UTC | `r6_results.md` |
 | 7 | Scale-up to a 7B target with a proxy ladder (A100) | planned; needs GPUs | |
 
 **Answers so far:**
@@ -94,6 +94,35 @@ GPU).
 **6c. Runs** (`scripts/rl/run_arms.py`). Two 2×T4 jobs, about 5 h each, for
 40–48 runs. Analysis with `scripts/rl/analyze_arms.py --ref matched`. Results
 in `r6_results.md`.
+
+**6a/6b outcome (16 Dec).**
+- **Job:** `datavalue-r6-grads`, 1.7 h (log `results/rl/r6/grads_log.txt`).
+- **Targets:** 740 candidates, 300 probe tasks. 96 of the 256 held-out tasks
+  were mixed at warm-2 (held-out p 0.51 over 8 rollouts).
+- **Reliability gate: no alignment score passed.**
+
+  | Split-half agreement | LESS (with momentum) | Preconditioned | Raw |
+  |---|---|---|---|
+  | Production probe (300 tasks) | 0.31 | 0.27 | 0.32 |
+  | Oracle, held-out tasks (96) | 0.03 | −0.01 | 0.02 |
+
+  - Each task's own gradient is stable: cosine 0.97 between checkpoints 8 and
+    24.
+  - Different tasks' gradients are nearly orthogonal (mean absolute cosine
+    0.026), so averaging over target tasks gives a noisy direction.
+  - Even the best-case target ranks candidates no better than chance.
+  - So no oracle_hi, oracle_lo or probe_hi arms.
+- **Gradient size is mostly answer length in disguise.** It falls with
+  completion length (log-log slope −0.68, Spearman −0.67), because the loss is
+  divided by the number of completion tokens. gnorm_hi batches average 462
+  completion tokens per task (8 rollouts) vs 1,007 for gnorm_lo.
+- **Added arms:** *gnormres_hi / gnormres_lo*, ranking by gradient size
+  beyond what length explains (the residual of log size on log tokens). Their
+  lengths are matched (723 vs 711 tokens) while their gradient sizes differ
+  2×.
+- **Manifest** (`data/rl/r6_manifest.json`): matched, gnorm_hi, gnorm_lo,
+  gnormres_hi, gnormres_lo. 5 arms × 8 draws = 40 runs, all with the same
+  learnability mix (mean p 0.50, p(1−p) 0.170).
 
 **What carries to 7B.** A gradient signal is carried over only if its hi arm
 beats matched and its hi − lo difference is positive, both with a 95% interval

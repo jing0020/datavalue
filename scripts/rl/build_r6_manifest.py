@@ -13,6 +13,7 @@ Arms (matched learnability as in R3: strata by p = 1/8 ... 7/8, same quotas):
   oracle_hi / oracle_lo   top / bottom third by alignment with the held-out tasks
   probe_hi                top third by alignment with the production probe
   gnorm_hi / gnorm_lo     top / bottom third by gradient size (raw, mean over checkpoints)
+  gnormres_hi / _lo       same, by gradient size beyond what completion length explains
 
   python scripts/rl/build_r6_manifest.py [--grads data/rl/r6/grads.npz] -> data/rl/r6_manifest.json
 """
@@ -130,8 +131,18 @@ if "probe" in align:
     arms["probe_hi"] = windowed(thirds(align["probe"], True), "r6-probe_hi")
 arms["gnorm_hi"] = windowed(thirds(gnorm, True), "r6-gnorm_hi")
 arms["gnorm_lo"] = windowed(thirds(gnorm, False), "r6-gnorm_lo")
+# Gradient size falls with completion length (the loss is divided by the number of
+# completion tokens), so gnorm partly selects short answers. gnormres: the residual of
+# log size after a linear fit on log tokens, i.e. size beyond what length explains.
+tok_all = dict(zip([str(i) for i in z["cand_ids"]], z["cand_tokens"].tolist()))
+lx = np.log([tok_all[i] for i in cand])
+ly = np.log([gnorm[i] for i in cand])
+slope, icept = np.polyfit(lx, ly, 1)
+gres = {i: float(y - (icept + slope * x)) for i, x, y in zip(cand, lx, ly)}
+arms["gnormres_hi"] = windowed(thirds(gres, True), "r6-gnormres_hi")
+arms["gnormres_lo"] = windowed(thirds(gres, False), "r6-gnormres_lo")
 
-info = {"candidates": len(cand), "targets": {t: len(z[f"{t}_ids"]) for t in ("heldout", "probe")},
+info = {"candidates": len(cand), "log_gnorm_vs_log_tokens_slope": round(float(slope), 3), "targets": {t: len(z[f"{t}_ids"]) for t in ("heldout", "probe")},
         "split_half": gate, "gate": a.gate, "chosen_direction": chosen, "quota": quota}
 tok = dict(zip([str(i) for i in z["cand_ids"]], z["cand_tokens"].tolist()))
 for k, v in arms.items():
@@ -139,6 +150,7 @@ for k, v in arms.items():
     info[k] = {"mean_p": round(float(np.mean([R[i] for i in flat])), 4),
                "mean_learnability": round(float(np.mean([R[i] * (1 - R[i]) for i in flat])), 4),
                "mean_gnorm": round(float(np.mean([gnorm[i] for i in flat])), 4),
+               "mean_gnorm_residual": round(float(np.mean([gres[i] for i in flat])), 4),
                "mean_tokens": round(float(np.mean([tok[i] for i in flat])), 1),
                "distinct_tasks": len(set(flat))}
     for t in align:
