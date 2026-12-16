@@ -11,3 +11,4 @@ data/exp/
 data/e3a/
 data/example_rendered.txt
 results/kaggle/*-live/
+data/rl/q2/embed_minilm.npy

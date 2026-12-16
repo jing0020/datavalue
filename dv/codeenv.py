@@ -70,10 +70,132 @@ def run_tests(code: str, tests: str, timeout: float = 10.0, mem_mb: int = 1024) 
             return False
 
 
-def run_many(pairs, workers: int = 8, timeout: float = 10.0) -> list[bool]:
-    """[(code, tests)] -> [passed]; runs in parallel processes."""
-    with ThreadPoolExecutor(workers) as ex:
-        return list(ex.map(lambda p: run_tests(p[0], p[1], timeout), pairs))
+# ---- fork server: the same checks, without starting an interpreter per test --------------------
+# A long-lived Python process (one per worker thread) pre-imports pytest and common modules once,
+# then for every test forks a child that sets the same limits, writes the files into a fresh
+# temporary directory and runs RUNNER. The server never executes generated code itself.
+SERVER = r'''
+import json, os, resource, select, signal, sys, tempfile, time
+import inspect, types, collections, itertools, functools, math, re, heapq, bisect, string, typing
+import datetime, random, copy, operator, statistics, decimal, fractions
+try:
+    import pytest  # noqa: F401
+except Exception:
+    pass
+RUNNER = sys.argv[1]
+MEM = int(sys.argv[2])
+out = sys.stdout
+for line in sys.stdin:
+    job = json.loads(line)
+    d = tempfile.mkdtemp()
+    for name, src in (("solution.py", job["code"]), ("test_solution.py", job["tests"])):
+        with open(os.path.join(d, name), "w") as f:
+            f.write(src)
+    pid = os.fork()
+    if pid == 0:                                   # child: isolate, limit, run
+        try:
+            os.setsid()
+            os.chdir(d)
+            resource.setrlimit(resource.RLIMIT_AS, (MEM * 2**20, MEM * 2**20))
+            cpu = int(job["timeout"]) + 1
+            resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu + 1))
+            fd = os.open(os.devnull, os.O_RDWR)
+            for k in (0, 1, 2):
+                os.dup2(fd, k)
+            sys.path.insert(0, d)
+            exec(compile(RUNNER, "runner.py", "exec"), {"__name__": "__main__"})
+            os._exit(0)
+        except SystemExit as e:
+            os._exit(e.code if isinstance(e.code, int) else 1)
+        except BaseException:
+            os._exit(1)
+    deadline = time.time() + job["timeout"]
+    ok = False
+    while True:
+        done, status = os.waitpid(pid, os.WNOHANG)
+        if done:
+            ok = os.WIFEXITED(status) and os.WEXITSTATUS(status) == 0
+            break
+        if time.time() > deadline:
+            try:
+                os.killpg(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            os.waitpid(pid, 0)
+            break
+        time.sleep(0.001)
+    try:
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)
+    except Exception:
+        pass
+    out.write("1\n" if ok else "0\n")
+    out.flush()
+'''
+
+
+class _Server:
+    def __init__(self, mem_mb: int = 1024):
+        self.mem_mb = mem_mb
+        self.p = None
+
+    def _start(self):
+        env = {"PATH": os.environ.get("PATH", ""), "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1"}
+        self.p = subprocess.Popen([sys.executable, "-I", "-c", SERVER, RUNNER, str(self.mem_mb)],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  text=True, env=env)
+
+    def run(self, code: str, tests: str, timeout: float) -> bool:
+        for attempt in range(2):
+            if self.p is None or self.p.poll() is not None:
+                self._start()
+            try:
+                self.p.stdin.write(json.dumps({"code": code, "tests": tests, "timeout": timeout}) + "\n")
+                self.p.stdin.flush()
+                line = self.p.stdout.readline()
+                if line:
+                    return line.strip() == "1"
+            except (BrokenPipeError, OSError):
+                pass
+            self.p = None                                  # server died: restart once, then count as fail
+        return False
+
+    def close(self):
+        if self.p is not None and self.p.poll() is None:
+            self.p.stdin.close()
+            self.p.wait(timeout=5)
+
+
+def run_many(pairs, workers: int = 8, timeout: float = 10.0, fork: bool = True) -> list[bool]:
+    """[(code, tests)] -> [passed], in parallel. With fork=True (default) each worker thread
+    keeps a fork server; fork=False starts a fresh interpreter per test (run_tests)."""
+    if not fork:
+        with ThreadPoolExecutor(workers) as ex:
+            return list(ex.map(lambda p: run_tests(p[0], p[1], timeout), pairs))
+    import queue
+    import threading
+    q = queue.Queue()
+    for i, pr in enumerate(pairs):
+        q.put((i, pr))
+    res = [False] * len(pairs)
+
+    def work():
+        srv = _Server()
+        try:
+            while True:
+                try:
+                    i, (code, tests) = q.get_nowait()
+                except queue.Empty:
+                    return
+                res[i] = srv.run(code, tests, timeout)
+        finally:
+            srv.close()
+    th = [threading.Thread(target=work) for _ in range(max(1, min(workers, len(pairs))))]
+    for t in th:
+        t.start()
+    for t in th:
+        t.join()
+    return res
 
 
 # ---- tasks and prompts -----------------------------------------------------------------------

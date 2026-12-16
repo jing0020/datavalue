@@ -1,0 +1,67 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+ydata-profiling 4.18.4 requires numba<0.63,>=0.60, but you have numba 0.65.0 which is incompatible.
+litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.
+numba-cuda 0.28.2 requires cuda-core<1.0.0,>=0.5.1, but you have cuda-core 1.3.1 which is incompatible.
+cuml-cu13 26.6.0 requires numba<0.65.0,>=0.60.0, but you have numba 0.65.0 which is incompatible.
+cudf-cu13 26.6.0 requires numba<0.65.0,>=0.60.0, but you have numba 0.65.0 which is incompatible.
+cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 26.0.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.46.1 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-sdk<=1.42.1,>=1.39, but you have opentelemetry-sdk 1.46.1 which is incompatible.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/290 [00:00<00:16, 17.73it/s]
+Loading weights:   4%|▍         | 13/290 [00:00<00:06, 42.80it/s]
+Loading weights:   7%|▋         | 19/290 [00:00<00:06, 42.67it/s]
+Loading weights:   9%|▉         | 26/290 [00:00<00:05, 44.80it/s]
+Loading weights:  11%|█         | 31/290 [00:00<00:06, 42.65it/s]
+Loading weights:  13%|█▎        | 37/290 [00:00<00:05, 47.07it/s]
+Loading weights:  17%|█▋        | 49/290 [00:00<00:04, 58.97it/s]
+Loading weights:  19%|█▉        | 55/290 [00:01<00:04, 53.81it/s]
+Loading weights:  21%|██        | 61/290 [00:01<00:05, 44.96it/s]
+Loading weights:  23%|██▎       | 66/290 [00:01<00:08, 26.96it/s]
+Loading weights:  29%|██▊       | 83/290 [00:01<00:04, 46.12it/s]
+Loading weights:  31%|███       | 90/290 [00:02<00:04, 42.13it/s]
+Loading weights:  33%|███▎      | 96/290 [00:02<00:07, 24.54it/s]
+Loading weights:  34%|███▍      | 100/290 [00:02<00:08, 21.77it/s]
+Loading weights:  38%|███▊      | 110/290 [00:03<00:06, 28.05it/s]
+Loading weights:  41%|████▏     | 120/290 [00:03<00:05, 32.87it/s]
+Loading weights:  43%|████▎     | 125/290 [00:03<00:05, 32.81it/s]
+Loading weights:  47%|████▋     | 135/290 [00:03<00:03, 41.40it/s]
+Loading weights:  49%|████▊     | 141/290 [00:03<00:03, 43.58it/s]
+Loading weights:  51%|█████     | 147/290 [00:03<00:03, 45.52it/s]
+Loading weights:  53%|█████▎    | 153/290 [00:04<00:03, 43.88it/s]
+Loading weights:  55%|█████▍    | 159/290 [00:04<00:02, 45.86it/s]
+Loading weights:  57%|█████▋    | 165/290 [00:04<00:02, 44.41it/s]
+Loading weights:  59%|█████▉    | 171/290 [00:04<00:02, 46.73it/s]
+Loading weights:  61%|██████    | 176/290 [00:04<00:02, 44.60it/s]
+Loading weights:  64%|██████▍   | 185/290 [00:04<00:02, 44.68it/s]
+Loading weights:  66%|██████▌   | 191/290 [00:04<00:02, 42.61it/s]
+Loading weights:  69%|██████▉   | 200/290 [00:05<00:02, 42.92it/s]
+Loading weights:  71%|███████▏  | 207/290 [00:05<00:01, 43.27it/s]
+Loading weights:  73%|███████▎  | 212/290 [00:05<00:01, 39.01it/s]
+Loading weights:  75%|███████▍  | 217/290 [00:05<00:01, 38.20it/s]
+Loading weights:  76%|███████▌  | 221/290 [00:05<00:02, 31.31it/s]
+Loading weights:  78%|███████▊  | 225/290 [00:05<00:02, 28.56it/s]
+Loading weights: 100%|██████████| 290/290 [00:05<00:00, 48.62it/s]
+RESULT {"kind":"plan","min":0.9,"tasks":1250,"probe":300,"mixed":950,"lora_B_params":4866048,"d":8192}
+RESULT {"kind":"progress","min":2.2,"done":200,"sec":76}
+RESULT {"kind":"progress","min":5.1,"done":400,"sec":252}
+RESULT {"kind":"progress","min":7.3,"done":500,"sec":383}
+RESULT {"kind":"progress","min":9.5,"done":600,"sec":514}
+RESULT {"kind":"progress","min":11.8,"done":700,"sec":650}
+RESULT {"kind":"progress","min":13.9,"done":800,"sec":781}
+RESULT {"kind":"progress","min":16.1,"done":900,"sec":912}
+RESULT {"kind":"progress","min":18.3,"done":1000,"sec":1043}
+RESULT {"kind":"progress","min":20.5,"done":1100,"sec":1173}
+RESULT {"kind":"progress","min":22.6,"done":1200,"sec":1303}
+RESULT {"kind":"done","min":23.7,"tasks":1250,"sec":1369}
+done, 0.40 h
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 818982 bytes to __results__.html
