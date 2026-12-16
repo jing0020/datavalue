@@ -29,7 +29,7 @@ agentic SWE tasks) waits for an A100.
 | 3 | R3, Q1 matched: learnability held level, vary gradient alignment, test count, diversity | done 14 Dec | `r3_results.md` |
 | 4 | R4, Q2 downstream: train on batches picked by cheap signals (k2, hybrid, probe, calibrated older checkpoint) | done 14 Dec | `r2_r4_results.md` |
 | 5 | RL write-up parallel to `docs/sft_results.md` | to do | |
-| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | scheduled from 19 Dec | `r6_results.md` |
+| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | 6a launched 16 Dec (`datavalue-r6-grads`, leftover quota); arms scheduled 19 Dec 00:10 UTC | `r6_results.md` |
 | 7 | Scale-up to a 7B target with a proxy ladder (A100) | planned; needs GPUs | |
 
 **Answers so far:**
@@ -69,7 +69,7 @@ phase.
   - the full LoRA gradient (A and B), count-sketched to 16,384 numbers;
   - its exact size;
   - for candidates, also the Adam-preconditioned direction: the LESS formula
-    with momentum, and plain preconditioning g / √v.
+    with momentum, and preconditioning without momentum, g / √v′ (v′ includes the task's own g², which keeps it bounded).
 - **Score:** mean cosine with each target task's gradient (not with their
   average).
 
@@ -99,9 +99,14 @@ in `r6_results.md`.
 beats matched and its hi − lo difference is positive, both with a 95% interval
 above 0.
 
-**Schedule.** 6a is launched right after the quota reset (Saturday 19 Dec,
-00:00 UTC). 6b and 6c follow as soon as 6a finishes. Results are expected
-around 19 Dec, 12:00 UTC.
+**Schedule.**
+- **6a:** launched 16 Dec, 03:37 UTC, on this week's leftover quota (4.3 of 30
+  GPU-hours remained).
+- **6b:** run by the next check-in once 6a finishes.
+- **6c:** the two arm jobs launch right after the quota reset, at 19 Dec 00:10
+  UTC (a one-shot scheduled task).
+- **Results:** expected around 19 Dec, 06:00 UTC.
+- **Launcher:** `scripts/rl/r6_launch.sh grads|arms`.
 
 ## Phase 7: scale-up to a 7B target (needs A100s)
 
