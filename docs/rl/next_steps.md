@@ -8,6 +8,43 @@ therefore warms the student up first, as the SFT study did, and validates the
 measurement from that checkpoint before the experiments that answer the
 question.
 
+## Option A (12–15 Dec 2026): status
+
+The questions, as reframed on 12 Dec:
+- **Q1:** is the target model's own learnability p(1−p) enough to value RL
+  tasks, or does something else matter once learnability is matched?
+- **Q2:** can rollout cost be cut with a cheaper model's rollouts or with
+  signals that need no rollouts?
+
+The target is the warm-2 Qwen2.5-Coder-0.5B on KodCode. The cheaper-model
+question is also studied at prediction level with the untrained 1.5B as target
+and the untrained 0.5B as proxy. Option B (a 1.5B target trained with RL;
+agentic SWE tasks) waits for an A100.
+
+| Phase | Work | Status | Results |
+|---|---|---|---|
+| 0 | Faster test runner (fork server, 2× faster, same rewards); general arm-manifest RL runner (`scripts/rl/run_arms.py`) and analysis (`scripts/rl/analyze_arms.py`); 3,000-task pool profiled at warm-2 (8 rollouts each, `scripts/rl/r2_pool.py`) | done 13 Dec | `data/rl/r2_pool.json` |
+| 1 | Q2 at prediction level: cost vs accuracy of cheap learnability signals (`scripts/rl/q2_features.py`, `q2_analysis.py`) | done 13 Dec | `q2_prediction.md` |
+| 2 | R2, Q1 shape: random, mixed, hard, middle, easy; 8 draws each | done 13 Dec | `r2_r4_results.md` |
+| 3 | R3, Q1 matched: learnability held level, vary gradient alignment, test count, diversity | done 14 Dec | `r3_results.md` |
+| 4 | R4, Q2 downstream: train on batches picked by cheap signals (k2, hybrid, probe, calibrated older checkpoint) | done 14 Dec | `r2_r4_results.md` |
+| 5 | RL write-up parallel to `docs/sft_results.md` | to do | |
+
+**Answers so far:**
+- **Q1:**
+  - Learnability is the dominant factor: across 9 arms it explains 76% of the
+    gain.
+  - Nearly-solved tasks beat hardly-solved ones at the same p(1−p).
+  - With learnability matched, gradient alignment with the held-out set
+    *hurts*. Test count may help (weak). Diversity does not help.
+- **Q2:**
+  - About 1 target rollout per task (a hidden-state probe pre-filter, then 2
+    rollouts) keeps all of the value.
+  - Signals without target rollouts do not.
+  - A cheaper model's rollouts help only after calibration on about 100
+    target-labelled tasks, and did not carry through to training value for
+    the RL-trained target.
+
 ## R1: warm-up and validation (done; results in `r1_results.md`)
 
 1. **Warm-up.** GRPO on 256 warm-up tasks (KodCode tasks outside R0's 768),

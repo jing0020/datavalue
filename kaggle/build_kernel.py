@@ -38,16 +38,26 @@ name = a.name or Path(a.script).stem.replace("_", "-")
 if a.bundle:
     files = {str(f.relative_to(root)): f.read_text() for f in sorted((root / "dv").glob("*.py"))}
     files[a.script] = src
+    import base64
     for extra in a.files:
-        files[extra] = (root / extra).read_text()
+        raw = (root / extra).read_bytes()
+        try:
+            files[extra] = raw.decode("utf-8")
+        except UnicodeDecodeError:                       # binary (e.g. .gz): shipped as base64
+            files[extra] = {"b64": base64.b64encode(raw).decode("ascii")}
     stub = f'''"""Kaggle kernel built by kaggle/build_kernel.py --bundle from {a.script}."""
 import os, subprocess, sys
 FILES = {files!r}
 ROOT = "/kaggle/working/src"
+import base64
 for path, text in FILES.items():
     os.makedirs(os.path.dirname(os.path.join(ROOT, path)), exist_ok=True)
-    with open(os.path.join(ROOT, path), "w") as f:
-        f.write(text)
+    if isinstance(text, dict):
+        with open(os.path.join(ROOT, path), "wb") as f:
+            f.write(base64.b64decode(text["b64"]))
+    else:
+        with open(os.path.join(ROOT, path), "w") as f:
+            f.write(text)
 PIP = {a.pip!r}
 if PIP:
     subprocess.call([sys.executable, "-m", "pip", "install", "-q", *PIP])
