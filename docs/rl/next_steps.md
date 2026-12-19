@@ -29,7 +29,7 @@ agentic SWE tasks) waits for an A100.
 | 3 | R3, Q1 matched: learnability held level, vary gradient alignment, test count, diversity | done 14 Dec | `r3_results.md` |
 | 4 | R4, Q2 downstream: train on batches picked by cheap signals (k2, hybrid, probe, calibrated older checkpoint) | done 14 Dec | `r2_r4_results.md` |
 | 5 | RL write-up parallel to `docs/sft_results.md` | to do | |
-| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | 6a done 16 Dec: no alignment score passed the reliability gate; 40 gradient-size runs launched 19 Dec 00:11 UTC (`datavalue-r6-arms-a`, `-b`) | `r6_results.md` |
+| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | done 19 Dec: no alignment score passed the reliability gate; gradient size has no value of its own; long-answer tasks beat short ones at matched learnability (−0.011 short vs long, 8 of 8 draws) | `r6_results.md` |
 | 7 | Scale-up to a 7B target with a proxy ladder (A100) | planned; needs GPUs | |
 
 **Answers so far:**
@@ -41,6 +41,10 @@ agentic SWE tasks) waits for an A100.
     than random, but its score turned out to be unreliable
     (`diagnostics.md`), so gradient alignment has not been fairly tested
     yet (Phase 6). Test count may help (weak). Diversity does not help.
+- **Gradient methods (Phase 6):** alignment scores are unreliable even with
+  the evaluation set as target, and gradient size adds nothing once answer
+  length is held level. At matched learnability, tasks with long answers
+  trained better than short-answer ones (exploratory; `r6_results.md`).
 - **Q2:**
   - About 1 target rollout per task (a hidden-state probe pre-filter, then 2
     rollouts) keeps all of the value.
@@ -153,7 +157,9 @@ above 0.
   3. R2 bands: control, random, hard, middle, easy (40 runs).
   4. Cheap signals: hybrid, calibrated 1.5B proxy, proxy hard band, k = 2 (32
      runs).
-  5. Gradient arms that passed Phase 6 (16–24 runs).
+  5. No gradient arms (none passed Phase 6). Instead, a pre-registered
+     answer-length test at matched learnability: long vs short answers (16
+     runs).
 - **Budget:** about 90–100 runs at roughly 20–30 min. With profiling and
   pilot, about 45–65 A100-hours (budget 80), or about 2 days on 2 GPUs. These
   times are scaled from the T4 runs; the pilot measures them.
