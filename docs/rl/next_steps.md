@@ -29,7 +29,7 @@ agentic SWE tasks) waits for an A100.
 | 3 | R3, Q1 matched: learnability held level, vary gradient alignment, test count, diversity | done 14 Dec | `r3_results.md` |
 | 4 | R4, Q2 downstream: train on batches picked by cheap signals (k2, hybrid, probe, calibrated older checkpoint) | done 14 Dec | `r2_r4_results.md` |
 | 5 | RL write-up parallel to `docs/sft_results.md` | to do | |
-| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | 6a done 16 Dec: no alignment score passed the reliability gate; 40 gradient-size runs scheduled 19 Dec 00:10 UTC | `r6_results.md` |
+| 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | 6a done 16 Dec: no alignment score passed the reliability gate; 40 gradient-size runs launched 19 Dec 00:11 UTC (`datavalue-r6-arms-a`, `-b`) | `r6_results.md` |
 | 7 | Scale-up to a 7B target with a proxy ladder (A100) | planned; needs GPUs | |
 
 **Answers so far:**
