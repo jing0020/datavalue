@@ -4,6 +4,8 @@ Question: is pass-rate learnability p(1−p) enough to value tasks for RL, or
 does something else (diversity, relevance via gradient alignment, verifier
 quality) predict which tasks make the model learn more?
 
+Start with the consolidated write-up, `../rl_results.md`.
+
 | File | Contents |
 |---|---|
 | `plan.md` | Question, hypotheses, environment (KodCode, unit-test rewards), value definition (held-out pass rate), experiments R0–R3, estimators, implementation |
@@ -21,4 +23,4 @@ quality) predict which tasks make the model learn more?
 Code: `dv/codeenv.py` (tasks, sandboxed test runner), `dv/rl.py` (GRPO via TRL,
 evaluation), `scripts/rl/` (one script per experiment). Logs: `results/rl/`.
 
-Status (19 Dec 2026): option A phases 0–4 and Phase 6 done. Learnability is the main driver of RL task value (76% of the variance across arms); about 1 target rollout per task is enough to select for it, while signals without target rollouts are not. Gradient alignment cannot rank tasks reliably even against the evaluation set, and gradient size adds nothing once answer length is held level; at matched learnability, long-answer tasks trained better than short ones (exploratory). Next: the RL write-up; Phase 7 (7B target) needs A100s.
+Status (24 Dec 2026): option A phases 0–6 done and written up in `../rl_results.md`. Learnability is the main driver of RL task value (76% of the variance across arms); about 1 target rollout per task is enough to select for it, while signals without target rollouts are not. Gradient alignment cannot rank tasks reliably even against the evaluation set, and gradient size adds nothing once answer length is held level; at matched learnability, long-answer tasks trained better than short ones (exploratory). Next: Phase 7 (7B target), which needs A100s.

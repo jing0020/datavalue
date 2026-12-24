@@ -28,7 +28,7 @@ agentic SWE tasks) waits for an A100.
 | 2 | R2, Q1 shape: random, mixed, hard, middle, easy; 8 draws each | done 13 Dec | `r2_r4_results.md` |
 | 3 | R3, Q1 matched: learnability held level, vary gradient alignment, test count, diversity | done 14 Dec | `r3_results.md` |
 | 4 | R4, Q2 downstream: train on batches picked by cheap signals (k2, hybrid, probe, calibrated older checkpoint) | done 14 Dec | `r2_r4_results.md` |
-| 5 | RL write-up parallel to `docs/sft_results.md` | to do | |
+| 5 | RL write-up parallel to `docs/sft_results.md` | done 24 Dec | `../rl_results.md` |
 | 6 | Gradient methods re-tested properly at 0.5B (Kaggle) | done 19 Dec: no alignment score passed the reliability gate; gradient size has no value of its own; long-answer tasks beat short ones at matched learnability (−0.011 short vs long, 8 of 8 draws) | `r6_results.md` |
 | 7 | Scale-up to a 7B target with a proxy ladder (A100) | planned; needs GPUs | |
 
